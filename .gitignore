@@ -1,0 +1,32 @@
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & environment
+.env
+.env.*
+
+# Experiment tracking & local artifacts
+mlruns/
+mlartifacts/
+.dvc/tmp/
+.dvc/cache/
+
+# Raw data dumps (SPSS and uncleaned raw CSV stay local; clean dataset tracked in data/processed/ or DVC)
+*.sav
+data/raw/
+data/Leptospirosis clinical data.csv
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+other/
