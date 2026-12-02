@@ -1,42 +1,32 @@
 # Project configuration for Day-1 Clinical Triage of Leptospirosis
 project:
   name: leptospirosis-day1-triage
-  random_state: 42
-  target_col: Final
-  positive_label: Confirmed
-  negative_label: "Not detected"
 
-paths:
-  raw_data: data/raw/leptospirosis_raw.csv
-  processed_dir: data/processed
-  processed_train: data/processed/train.parquet
-  processed_test: data/processed/test.parquet
-  models_dir: models
-  figures_dir: reports/figures
-
-data_cleaning:
-  # Identifiers, longitudinal Days 2-10, and diagnostic/outcome columns excluded from Day-1 triage
-  exclude_cols:
-    - Serial
-    - Indexno
-    - Year
-    - ICU
-    - Isolate
-  # Diagnostic columns (indices 722-804) excluded to prevent target leakage
-  diagnostic_start_col: WPqPCRDiagnosis
-  sentinel_codes:
-    - "99."
-    - "99.0"
-  keep_none_as_category_cols:
-    - TertiaryEducation
-
-split:
-  strategy: stratified_group_or_hospital_check
+data:
+  raw_path: data/raw/leptospirosis_raw.csv
+  processed_path: data/processed/sl_leptospirosis_day1_triage.csv
+  train_path: data/processed/train.csv
+  test_path: data/processed/test.csv
+  target_col: leptospirosis_confirmed
+  audit_only_cols:
+    - Hospital
+    - Ethnicity
   test_size: 0.2
-  cv_folds: 5
+  random_state: 42
+
+cleaning:
+  plausibility_bounds:
+    L: [0, 100]
+    N: [0, 100]
+    PCV: [10, 70]
+    Age: [0, 110]
+    PRad: [30, 220]
+    SBPadd: [50, 260]
+    DBPadd: [25, 160]
 
 training:
   optuna_trials: 30
+  cv_folds: 5
   primary_metric: roc_auc
   threshold_metric: f2_score
 
