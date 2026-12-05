@@ -1,0 +1,63 @@
+stages:
+  preprocess:
+    cmd: python -m src.preprocess
+    deps:
+      - config/params.yaml
+      - data/raw/leptospirosis_raw.csv
+      - src/preprocess.py
+    outs:
+      - data/processed/sl_leptospirosis_day1_triage.csv
+      - data/processed/train.csv
+      - data/processed/test.csv
+
+  train_v1:
+    cmd: python -m src.train_v1
+    deps:
+      - config/params.yaml
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - src/evaluate.py
+      - src/train_v1.py
+    outs:
+      - models/ebm_v1_raw.joblib
+      - reports/v1_benchmark_comparison.csv
+      - reports/v1_hospital_subgroup_fairness.csv
+
+  xai_audit:
+    cmd: python -m src.xai_audit
+    deps:
+      - config/params.yaml
+      - data/processed/train.csv
+      - models/ebm_v1_raw.joblib
+      - reports/v1_benchmark_comparison.csv
+      - src/xai_audit.py
+    outs:
+      - reports/xai_v1_term_importances.csv
+      - reports/xai_v1_fn_error_analysis.csv
+      - reports/figures/xai_v1_global_importance.png
+      - reports/figures/xai_v1_shape_curves.png
+      - reports/figures/xai_v1_fn_error_analysis.png
+
+  train_v2:
+    cmd: python -m src.train_v2
+    deps:
+      - config/params.yaml
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - models/ebm_v1_raw.joblib
+      - reports/v1_benchmark_comparison.csv
+      - src/evaluate.py
+      - src/features.py
+      - src/train_v1.py
+      - src/train_v2.py
+    outs:
+      - models/feature_engineer.joblib
+      - models/ebm_final_production.joblib
+      - models/production_metadata.json
+      - reports/final_model_progression.csv
+      - reports/v3_hospital_subgroup_fairness.csv
+      - reports/figures/eval_confusion_matrices.png
+      - reports/figures/eval_roc_pr_curves.png
+      - reports/figures/eval_calibration_and_probs.png
+      - reports/figures/eval_subgroup_fairness.png
+      - reports/figures/xai_v3_global_and_interactions.png
