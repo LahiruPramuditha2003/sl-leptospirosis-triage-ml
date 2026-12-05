@@ -1,0 +1,333 @@
+{
+  "model_name": "EBM_v3_XAI_Optuna_Tuned",
+  "n_features": 24,
+  "feature_names": [
+    "Month",
+    "Age",
+    "Sex",
+    "OPD",
+    "Possibleexposure",
+    "Neckstiffnessad",
+    "Hepatictendernessad",
+    "WBCcount",
+    "Plateletcount",
+    "N",
+    "L",
+    "S.creatinine",
+    "AST",
+    "NLR",
+    "Platelet_WBC_Ratio",
+    "Shock_Index",
+    "AST_ALT_Ratio",
+    "Conjunctival_Suffusion",
+    "Myalgia_Tenderness",
+    "Jaundice_Any",
+    "Renal_Oliguria",
+    "Hallmark_Symptom_Count",
+    "Exposure_Risk_Score",
+    "Monsoon_Season"
+  ],
+  "default_threshold": 0.5,
+  "clinical_f2_threshold": 0.2889,
+  "best_optuna_params": {
+    "interactions": 5,
+    "max_bins": 256,
+    "max_interaction_bins": 16,
+    "learning_rate": 0.005211129669739841,
+    "min_samples_leaf": 30,
+    "max_leaves": 4,
+    "outer_bags": 16,
+    "smoothing_rounds": 307
+  },
+  "cv_metrics": {
+    "cv_roc_auc_mean": 0.6844295708819418,
+    "cv_roc_auc_std": 0.025110650514657086,
+    "cv_pr_auc_mean": 0.5172854026103784,
+    "cv_pr_auc_std": 0.034528060923209626,
+    "cv_f1_score_mean": 0.35263250801583135,
+    "cv_f1_score_std": 0.033195235853672345,
+    "cv_f2_score_mean": 0.28721519540938373,
+    "cv_f2_score_std": 0.03568154000869526,
+    "cv_balanced_accuracy_mean": 0.5786581738346832,
+    "cv_balanced_accuracy_std": 0.011317779375621827,
+    "cv_brier_score_mean": 0.20413330134894733,
+    "cv_brier_score_std": 0.005969526973348385
+  },
+  "test_metrics_050": {
+    "roc_auc": 0.7242987195618384,
+    "pr_auc": 0.5868463193891023,
+    "accuracy": 0.7002881844380403,
+    "balanced_accuracy": 0.6045074383835394,
+    "sensitivity_recall": 0.3050847457627119,
+    "specificity": 0.9039301310043668,
+    "precision_ppv": 0.6206896551724138,
+    "npv": 0.7162629757785467,
+    "f1_score": 0.4090909090909091,
+    "f2_score": 0.33962264150943394,
+    "mcc": 0.265382954679757,
+    "cohen_kappa": 0.2383927063987844,
+    "brier_score": 0.19409832103243374,
+    "log_loss": 0.5724653576426499,
+    "fpr": 0.09606986899563319,
+    "fnr": 0.6949152542372882,
+    "tp": 36,
+    "tn": 207,
+    "fp": 22,
+    "fn": 82,
+    "threshold": 0.5
+  },
+  "test_metrics_clinical": {
+    "roc_auc": 0.7242987195618384,
+    "pr_auc": 0.5868463193891023,
+    "accuracy": 0.5878962536023055,
+    "balanced_accuracy": 0.6384797572348457,
+    "sensitivity_recall": 0.7966101694915254,
+    "specificity": 0.48034934497816595,
+    "precision_ppv": 0.4413145539906103,
+    "npv": 0.8208955223880597,
+    "f1_score": 0.56797583081571,
+    "f2_score": 0.6861313868613139,
+    "mcc": 0.26948390572146813,
+    "cohen_kappa": 0.23174224713186453,
+    "brier_score": 0.19409832103243374,
+    "log_loss": 0.5724653576426499,
+    "fpr": 0.519650655021834,
+    "fnr": 0.2033898305084746,
+    "tp": 94,
+    "tn": 110,
+    "fp": 119,
+    "fn": 24,
+    "threshold": 0.2889
+  },
+  "feature_specs": {
+    "Month": {
+      "dtype": "categorical",
+      "default": "August",
+      "categories": [
+        "April",
+        "August",
+        "December",
+        "February",
+        "January",
+        "July",
+        "June",
+        "March",
+        "May",
+        "November",
+        "October",
+        "September"
+      ],
+      "missing_pct": 0.0
+    },
+    "Age": {
+      "dtype": "numeric",
+      "median": 44.0,
+      "p05": 19.0,
+      "p95": 67.0,
+      "min": 2.0,
+      "max": 87.0,
+      "missing_pct": 12.11
+    },
+    "Sex": {
+      "dtype": "categorical",
+      "default": "Male",
+      "categories": [
+        "Female",
+        "Male"
+      ],
+      "missing_pct": 9.95
+    },
+    "OPD": {
+      "dtype": "categorical",
+      "default": "Inward",
+      "categories": [
+        "Inward",
+        "OPD"
+      ],
+      "missing_pct": 5.77
+    },
+    "Possibleexposure": {
+      "dtype": "categorical",
+      "default": "Yes",
+      "categories": [
+        "No",
+        "Yes"
+      ],
+      "missing_pct": 21.63
+    },
+    "Neckstiffnessad": {
+      "dtype": "categorical",
+      "default": "No",
+      "categories": [
+        "No",
+        "Yes"
+      ],
+      "missing_pct": 31.0
+    },
+    "Hepatictendernessad": {
+      "dtype": "categorical",
+      "default": "No",
+      "categories": [
+        "No",
+        "Yes"
+      ],
+      "missing_pct": 31.0
+    },
+    "WBCcount": {
+      "dtype": "numeric",
+      "median": 7220.0,
+      "p05": 2687.0,
+      "p95": 17890.999999999996,
+      "min": 1030.0,
+      "max": 31070.0,
+      "missing_pct": 31.65
+    },
+    "Plateletcount": {
+      "dtype": "numeric",
+      "median": 138000.0,
+      "p05": 24200.000000000004,
+      "p95": 507999.99999999953,
+      "min": 2100.0,
+      "max": 980000.0,
+      "missing_pct": 46.43
+    },
+    "N": {
+      "dtype": "numeric",
+      "median": 73.78640777,
+      "p05": 41.43391269,
+      "p95": 90.995652174,
+      "min": 8.013245033,
+      "max": 96.85534591,
+      "missing_pct": 47.01
+    },
+    "L": {
+      "dtype": "numeric",
+      "median": 15.86206897,
+      "p05": 4.671532847,
+      "p95": 45.93495935,
+      "min": 1.051329623,
+      "max": 89.00051787,
+      "missing_pct": 46.58
+    },
+    "S.creatinine": {
+      "dtype": "numeric",
+      "median": 100.0,
+      "p05": 61.0,
+      "p95": 352.1999999999998,
+      "min": 11.0,
+      "max": 840.0,
+      "missing_pct": 63.95
+    },
+    "AST": {
+      "dtype": "numeric",
+      "median": 55.0,
+      "p05": 20.0,
+      "p95": 265.2999999999999,
+      "min": 6.0,
+      "max": 4308.0,
+      "missing_pct": 63.45
+    },
+    "NLR": {
+      "dtype": "numeric",
+      "median": 4.670833334287003,
+      "p05": 1.0159420289865644,
+      "p95": 18.46177529037869,
+      "min": 0.15999999997093334,
+      "max": 87.64705880450589,
+      "missing_pct": 47.22
+    },
+    "Platelet_WBC_Ratio": {
+      "dtype": "numeric",
+      "median": 19.904761904761905,
+      "p05": 2.634243837441706,
+      "p95": 93.7935323383084,
+      "min": 0.4772727272727273,
+      "max": 484.27672955974845,
+      "missing_pct": 46.43
+    },
+    "Shock_Index": {
+      "dtype": "numeric",
+      "median": 0.7,
+      "p05": 0.5666666666666667,
+      "p95": 1.0,
+      "min": 0.39090909090909093,
+      "max": 1.5714285714285714,
+      "missing_pct": 58.18
+    },
+    "AST_ALT_Ratio": {
+      "dtype": "numeric",
+      "median": 1.1443452380952381,
+      "p05": 0.5384615384615384,
+      "p95": 2.643642072213501,
+      "min": 0.264,
+      "max": 10.882352941176471,
+      "missing_pct": 63.52
+    },
+    "Conjunctival_Suffusion": {
+      "dtype": "numeric",
+      "median": 0.0,
+      "p05": 0.0,
+      "p95": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "missing_pct": 22.64
+    },
+    "Myalgia_Tenderness": {
+      "dtype": "numeric",
+      "median": 1.0,
+      "p05": 0.0,
+      "p95": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "missing_pct": 22.64
+    },
+    "Jaundice_Any": {
+      "dtype": "numeric",
+      "median": 0.0,
+      "p05": 0.0,
+      "p95": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "missing_pct": 22.57
+    },
+    "Renal_Oliguria": {
+      "dtype": "numeric",
+      "median": 0.0,
+      "p05": 0.0,
+      "p95": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "missing_pct": 22.57
+    },
+    "Hallmark_Symptom_Count": {
+      "dtype": "numeric",
+      "median": 6.0,
+      "p05": 3.0,
+      "p95": 10.0,
+      "min": 0.0,
+      "max": 12.0,
+      "missing_pct": 22.57
+    },
+    "Exposure_Risk_Score": {
+      "dtype": "numeric",
+      "median": 1.0,
+      "p05": 0.0,
+      "p95": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "missing_pct": 20.98
+    },
+    "Monsoon_Season": {
+      "dtype": "categorical",
+      "default": "NE_Monsoon_Oct_Feb",
+      "categories": [
+        "Dry_Jul_Sep",
+        "Intermonsoon_Mar_Apr",
+        "NE_Monsoon_Oct_Feb",
+        "SW_Monsoon_May_Jun"
+      ],
+      "missing_pct": 0.0
+    }
+  },
+  "n_ebm_terms": 29
+}
