@@ -8,7 +8,7 @@ An end-to-end **Explainable AI (XAI) & MLOps** clinical decision-support system 
 
 ## 🔗 Project Links
 
-- **Live Streamlit Triage App**: [https://sl-leptospirosis-triage.streamlit.app](https://sl-leptospirosis-triage.streamlit.app)
+- **Live Streamlit Triage App**: [https://sl-leptospirosis-triage-mlgit-gkogkj94kd8a6nty9dz2zh.streamlit.app/](https://sl-leptospirosis-triage-mlgit-gkogkj94kd8a6nty9dz2zh.streamlit.app/)
 - **Hugging Face Processed Dataset**: [https://huggingface.co/datasets/LahiruPramuditha2003/sl-leptospirosis-triage-app](https://huggingface.co/datasets/LahiruPramuditha2003/sl-leptospirosis-triage-app)
 - **DagsHub MLflow Experiments**: [https://dagshub.com/LahiruPramuditha2003/sl-leptospirosis-triage-ml.mlflow](https://dagshub.com/LahiruPramuditha2003/sl-leptospirosis-triage-ml.mlflow)
 - **GitHub Repository**: [https://github.com/LahiruPramuditha2003/sl-leptospirosis-triage-ml](https://github.com/LahiruPramuditha2003/sl-leptospirosis-triage-ml)
