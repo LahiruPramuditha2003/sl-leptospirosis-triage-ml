@@ -68,48 +68,47 @@ CUSTOM_CSS = """
     background: rgba(255, 255, 255, 0.28);
 }
 .step-card {
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
-    border-top: 4px solid #0F766E;
+    background: rgba(20, 184, 166, 0.12);
+    color: var(--text-color);
+    border: 1px solid rgba(20, 184, 166, 0.35);
+    border-left: 5px solid #14B8A6;
     border-radius: 10px;
-    padding: 0.9rem 1.05rem 0.5rem 1.05rem;
-    margin-bottom: 0.75rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.85rem;
+}
+.step-card strong {
+    color: var(--text-color);
+    font-size: 1.02rem;
 }
 .verdict-high {
-    background: #FEF2F2;
-    border-left: 6px solid #DC2626;
-    border: 1px solid #FECACA;
-    border-left-width: 6px;
+    background: rgba(220, 38, 38, 0.13);
+    border: 1px solid rgba(220, 38, 38, 0.40);
+    border-left: 6px solid #EF4444;
     border-radius: 10px;
     padding: 1.05rem 1.25rem;
     margin-bottom: 1rem;
-    color: #7F1D1D;
+    color: var(--text-color);
 }
 .verdict-mod {
-    background: #FFFBEB;
-    border-left: 6px solid #D97706;
-    border: 1px solid #FDE68A;
-    border-left-width: 6px;
+    background: rgba(217, 119, 6, 0.14);
+    border: 1px solid rgba(217, 119, 6, 0.42);
+    border-left: 6px solid #F59E0B;
     border-radius: 10px;
     padding: 1.05rem 1.25rem;
     margin-bottom: 1rem;
-    color: #78350F;
+    color: var(--text-color);
 }
 .verdict-low {
-    background: #ECFDF5;
-    border-left: 6px solid #059669;
-    border: 1px solid #A7F3D0;
-    border-left-width: 6px;
+    background: rgba(16, 185, 129, 0.13);
+    border: 1px solid rgba(16, 185, 129, 0.40);
+    border-left: 6px solid #10B981;
     border-radius: 10px;
     padding: 1.05rem 1.25rem;
     margin-bottom: 1rem;
-    color: #064E3B;
+    color: var(--text-color);
 }
-.driver-box {
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
-    border-radius: 10px;
-    padding: 1rem 1.15rem;
+.verdict-high h3, .verdict-mod h3, .verdict-low h3 {
+    color: var(--text-color);
 }
 </style>
 """
@@ -450,16 +449,18 @@ def render_local_explanation_chart(df_loc: pd.DataFrame) -> go.Figure:
             hovertemplate="%{y}<br>Log-Odds Impact: %{x:+.4f}<extra></extra>",
         )
     )
-    fig.add_vline(x=0.0, line_width=1.2, line_dash="dash", line_color="#334155")
+    fig.add_vline(x=0.0, line_width=1.2, line_dash="dash", line_color="rgba(148, 163, 184, 0.75)")
     max_abs = max(0.2, float(top["abs_score"].max()) * 1.32)
     fig.update_layout(
         title="Patient-Specific Feature Contributions (Top 12)",
         xaxis_title="Log-Odds Impact (Red = Higher Risk | Teal = Lower Risk)",
         yaxis_title="",
-        xaxis=dict(range=[-max_abs, max_abs]),
+        xaxis=dict(range=[-max_abs, max_abs], gridcolor="rgba(148, 163, 184, 0.22)"),
+        yaxis=dict(gridcolor="rgba(148, 163, 184, 0.16)"),
         height=430,
         margin=dict(l=10, r=35, t=45, b=35),
-        template="plotly_white",
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
     )
     return fig
 
@@ -495,7 +496,8 @@ def render_global_shape_figure(ebm: Any, term_name: str) -> go.Figure:
             xaxis_title=CLINICAL_LABELS.get(right_t, right_t),
             yaxis_title=CLINICAL_LABELS.get(left_t, left_t),
             height=430,
-            template="plotly_white",
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
         )
         return fig
 
@@ -513,7 +515,7 @@ def render_global_shape_figure(ebm: Any, term_name: str) -> go.Figure:
                 x=np.concatenate([x_vals, x_vals[::-1]]),
                 y=np.concatenate([upper, lower[::-1]]),
                 fill="toself",
-                fillcolor="rgba(220, 38, 38, 0.18)",
+                fillcolor="rgba(220, 38, 38, 0.20)",
                 line=dict(color="rgba(255,255,255,0)"),
                 name="95% Bagging Band",
                 hoverinfo="skip",
@@ -525,13 +527,13 @@ def render_global_shape_figure(ebm: Any, term_name: str) -> go.Figure:
                 y=scores,
                 mode="lines",
                 line_shape="hv",
-                line=dict(color="#B91C1C", width=2.5),
+                line=dict(color="#EF4444", width=2.5),
                 name="Risk Score (Log-Odds)",
             )
         )
     else:
         cats = [str(c) for c in data["names"]]
-        colors = ["#DC2626" if s >= 0 else "#0F766E" for s in scores]
+        colors = ["#DC2626" if s >= 0 else "#14B8A6" for s in scores]
         fig.add_trace(
             go.Bar(
                 x=cats,
@@ -547,13 +549,16 @@ def render_global_shape_figure(ebm: Any, term_name: str) -> go.Figure:
             )
         )
 
-    fig.add_hline(y=0.0, line_dash="dash", line_color="#334155", line_width=1.1)
+    fig.add_hline(y=0.0, line_dash="dash", line_color="rgba(148, 163, 184, 0.75)", line_width=1.1)
     fig.update_layout(
         title=f"{CLINICAL_LABELS.get(term_name, term_name)} ({term_name}) | Missing bin = {miss_score:+.3f}",
         xaxis_title=term_name,
         yaxis_title="Log-Odds Contribution",
+        xaxis=dict(gridcolor="rgba(148, 163, 184, 0.22)"),
+        yaxis=dict(gridcolor="rgba(148, 163, 184, 0.22)"),
         height=430,
-        template="plotly_white",
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
     )
     return fig
 
@@ -1041,8 +1046,11 @@ def main() -> None:
             imp_fig.update_layout(
                 title="Top 15 Global Terms (Main + Interactions)",
                 xaxis_title="Mean |Log-Odds|",
+                xaxis=dict(gridcolor="rgba(148, 163, 184, 0.22)"),
+                yaxis=dict(gridcolor="rgba(148, 163, 184, 0.16)"),
                 height=430,
-                template="plotly_white",
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
             )
             st.plotly_chart(imp_fig, width="stretch")
 
@@ -1099,8 +1107,13 @@ def main() -> None:
         st.dataframe(
             renamed.style.format(
                 {c: "{:.3f}" for c in renamed.columns if c != "Model"}
-            ).highlight_max(subset=["CV ROC-AUC", "CV PR-AUC", "Test ROC-AUC", "Test PR-AUC", "MCC (F2)"], color="#D5F5E3")
-            .highlight_min(subset=["Test Brier"], color="#D5F5E3"),
+            ).highlight_max(
+                subset=["CV ROC-AUC", "CV PR-AUC", "Test ROC-AUC", "Test PR-AUC", "MCC (F2)"],
+                props="background-color: rgba(16, 185, 129, 0.25); font-weight: 700;",
+            ).highlight_min(
+                subset=["Test Brier"],
+                props="background-color: rgba(16, 185, 129, 0.25); font-weight: 700;",
+            ),
             width="stretch",
             hide_index=True,
         )
