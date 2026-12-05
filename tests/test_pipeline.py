@@ -1,4 +1,4 @@
-"""Automated pipeline tests for feature engineering, production inference, and leakage firewall."""
+"""Automated pipeline and UI tests for feature engineering, inference, zero-division safety, leakage, and Streamlit App."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
+from streamlit.testing.v1 import AppTest
 
 from src.features import FINAL_24_FEATURES, ClinicalFeatureEngineer
 
@@ -34,7 +35,6 @@ def test_feature_engineer_exact_24_and_missing_labs() -> None:
     assert list(X_24.columns) == FINAL_24_FEATURES
     assert X_24.shape == (len(train_df), 24)
 
-    # Simulate all labs & vitals missing for 5 patients
     X_missing_labs = X_raw.iloc[:5].copy()
     lab_vital_cols = [
         "WBCcount", "Ncount", "N", "Lcount", "L", "Plateletcount",
@@ -54,6 +54,48 @@ def test_feature_engineer_exact_24_and_missing_labs() -> None:
     assert X_missing_24["AST_ALT_Ratio"].isna().all()
 
 
+def test_all_nan_and_zero_denominator_safety() -> None:
+    """Verify all-NaN patient row and L=0/SBPadd=0/WBCcount=0/ALT=0 produce finite predictions."""
+    fe = joblib.load(ROOT_DIR / "models" / "feature_engineer.joblib")
+    ebm = joblib.load(ROOT_DIR / "models" / "ebm_final_production.joblib")
+    raw_cols = list(fe.feature_names_in_)
+
+    # (a) Completely blank / all-NaN patient
+    df_all_nan = pd.DataFrame([{c: np.nan for c in raw_cols}], columns=raw_cols)
+    x_nan_24 = fe.transform(df_all_nan)
+    assert list(x_nan_24.columns) == FINAL_24_FEATURES
+    assert x_nan_24.shape == (1, 24)
+    prob_nan = float(ebm.predict_proba(x_nan_24)[0, 1])
+    assert 0.0 <= prob_nan <= 1.0
+    unc_nan = ebm.predict_with_uncertainty(x_nan_24)
+    assert unc_nan.shape == (1, 2) and np.all(np.isfinite(unc_nan))
+    loc_nan = ebm.explain_local(x_nan_24)
+    assert len(loc_nan.data(0)["scores"]) == len(ebm.term_names_)
+
+    # (b) Zero denominators: L=0, SBPadd=0, WBCcount=0, ALT=0
+    df_zero = df_all_nan.copy()
+    df_zero["Month"] = "November"
+    df_zero["N"] = 80.0
+    df_zero["L"] = 0.0
+    df_zero["PRad"] = 100.0
+    df_zero["SBPadd"] = 0.0
+    df_zero["Plateletcount"] = 50000.0
+    df_zero["WBCcount"] = 0.0
+    df_zero["AST"] = 100.0
+    df_zero["ALT"] = 0.0
+
+    x_zero_24 = fe.transform(df_zero)
+    for ratio_col in ("NLR", "Shock_Index", "Platelet_WBC_Ratio", "AST_ALT_Ratio"):
+        val = float(x_zero_24[ratio_col].iloc[0])
+        assert np.isfinite(val), f"Non-finite ratio for {ratio_col}: {val}"
+    assert x_zero_24["NLR"].iloc[0] == 80.0
+    assert x_zero_24["Shock_Index"].iloc[0] == 2.0
+    assert x_zero_24["Platelet_WBC_Ratio"].iloc[0] == 100.0
+    assert x_zero_24["AST_ALT_Ratio"].iloc[0] == 100.0
+    prob_zero = float(ebm.predict_proba(x_zero_24)[0, 1])
+    assert 0.0 <= prob_zero <= 1.0
+
+
 def test_production_ebm_inference_and_local_xai() -> None:
     """Production EBM loads cleanly and returns valid probabilities and local explanations."""
     fe = joblib.load(ROOT_DIR / "models" / "feature_engineer.joblib")
@@ -68,7 +110,6 @@ def test_production_ebm_inference_and_local_xai() -> None:
     test_df = _load_clean_csv(ROOT_DIR / "data" / "processed" / "test.csv")
     X_raw = test_df.drop(columns=["Hospital", "Ethnicity", "leptospirosis_confirmed"]).iloc[:4].copy()
 
-    # Make patient 2 & 3 partial (missing labs)
     for col in ["WBCcount", "Plateletcount", "N", "L", "S.creatinine", "AST", "ALT", "PRad", "SBPadd"]:
         X_raw.loc[X_raw.index[2:], col] = np.nan
 
@@ -117,3 +158,60 @@ def test_processed_dataset_leakage_firewall() -> None:
     assert df.shape == (1734, 103)
     assert int(df["leptospirosis_confirmed"].sum()) == 591
     assert df["leptospirosis_confirmed"].isna().sum() == 0
+
+
+def test_streamlit_app_ui_flow_and_presets() -> None:
+    """Verify initial blank state, manual submit, clear/reset, and all 3 sample presets in AppTest."""
+    at = AppTest.from_file(str(ROOT_DIR / "app.py"), default_timeout=30)
+    at.run()
+    assert not at.exception
+    assert at.session_state["submitted"] is False
+    # Tab 1 prediction KPIs must NOT appear before submit (only Tab 3's 4 benchmark metrics exist = 4)
+    tab1_metric_labels = {m.label for m in at.metric}
+    assert "Estimated Leptospirosis Risk" not in tab1_metric_labels
+
+    # Verify inputs start empty
+    assert at.session_state["Month"] is None
+    assert at.session_state["Age"] is None
+    assert at.session_state["Sex"] is None
+    assert at.session_state["WBCcount"] is None
+
+    # Manual entry + Submit click
+    at.selectbox(key="Month").set_value("November").run()
+    at.number_input(key="Age").set_value(40).run()
+    at.selectbox(key="Sex").set_value("Male").run()
+    at.number_input(key="WBCcount").set_value(12500.0).run()
+
+    assess_btn = [b for b in at.button if "Assess Leptospirosis Risk" in b.label][0]
+    assess_btn.click().run()
+    assert not at.exception
+    assert at.session_state["submitted"] is True
+    assert "Estimated Leptospirosis Risk" in {m.label for m in at.metric}
+
+    # Clear / Reset button click
+    reset_btn = [b for b in at.button if "Clear / Reset Form" in b.label][0]
+    reset_btn.click().run()
+    assert not at.exception
+    assert at.session_state["submitted"] is False
+    assert at.session_state["Month"] is None
+    assert at.session_state["Age"] is None
+    assert at.session_state["WBCcount"] is None
+    assert "Estimated Leptospirosis Risk" not in {m.label for m in at.metric}
+
+    # Click all 3 sample presets
+    preset_labels = [
+        "High-Risk Paddy Farmer",
+        "Ambiguous Febrile Admission",
+        "Low-Risk Dry-Season Fever",
+    ]
+    preset_risks: dict[str, float] = {}
+    for p_lbl in preset_labels:
+        btn = [b for b in at.button if p_lbl in b.label][0]
+        btn.click().run()
+        assert not at.exception
+        assert at.session_state["submitted"] is True
+        risk_metric = [m for m in at.metric if m.label == "Estimated Leptospirosis Risk"][0]
+        preset_risks[p_lbl] = float(risk_metric.value.rstrip("%"))
+
+    assert preset_risks["High-Risk Paddy Farmer"] > preset_risks["Ambiguous Febrile Admission"]
+    assert preset_risks["Ambiguous Febrile Admission"] > preset_risks["Low-Risk Dry-Season Fever"]

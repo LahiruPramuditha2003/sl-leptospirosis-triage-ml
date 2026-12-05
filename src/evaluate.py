@@ -217,14 +217,14 @@ def plot_roc_pr_curves(
     _configure_plot_style()
     y_t = np.asarray(y_true, dtype=int)
     prevalence = float(np.mean(y_t))
-    colors = ["#4C78A8", "#72B7B2", "#F58518", "#E45756", "#54A24B"]
+    colors = ["#7B8A99", "#72B7B2", "#F58518", "#4C78A8", "#B279A2", "#E45756"]
 
     fig, axes = plt.subplots(1, 2, figsize=(13.5, 5.5))
 
     for idx, (name, res) in enumerate(model_results.items()):
         y_p = np.asarray(res["test_prob"], dtype=float)
         color = colors[idx % len(colors)]
-        lw = 2.4 if "EBM" in name else 1.8
+        lw = 2.6 if "v3" in name else (2.1 if "EBM" in name else 1.5)
 
         fpr, tpr, _ = roc_curve(y_t, y_p)
         auc_val = roc_auc_score(y_t, y_p)
@@ -264,7 +264,7 @@ def plot_calibration_and_probs(
     """Plot 2-panel reliability calibration curves and primary model probability histogram."""
     _configure_plot_style()
     y_t = np.asarray(y_true, dtype=int)
-    colors = ["#4C78A8", "#72B7B2", "#F58518", "#E45756", "#54A24B"]
+    colors = ["#7B8A99", "#72B7B2", "#F58518", "#4C78A8", "#B279A2", "#E45756"]
 
     fig, axes = plt.subplots(1, 2, figsize=(13.5, 5.2))
 

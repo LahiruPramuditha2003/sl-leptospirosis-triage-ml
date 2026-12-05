@@ -31,4 +31,4 @@ training:
   threshold_metric: f2_score
 
 mlflow:
-  experiment_name: leptospirosis-day1-triage
+  experiment_name: sl-leptospirosis-day1-triage

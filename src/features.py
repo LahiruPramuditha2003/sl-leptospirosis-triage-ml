@@ -39,17 +39,6 @@ ENGINEERED_FEATURES = [
 FINAL_24_FEATURES = RETAINED_CORE_FEATURES + ENGINEERED_FEATURES
 
 MONSOON_MAP = {
-    "October": "NE_Monsoon_Oct_Feb",
-    "November": "NE_Monsoon_Oct_Feb",
-    "December": "NE_Monsoon_Oct_Feb",
-    "January": "NE_Monsoon_Oct_Feb",
-    "February": "NE_Monsoon_Oct_Feb",
-    "May": "SW_Monsoon_May_Jun",
-    "June": "SW_Monsoon_Oct_Jun",  # overwritten cleanly below
-}
-
-# Build exact clean monsoon mapping
-MONSOON_MAP = {
     **{m: "NE_Monsoon_Oct_Feb" for m in ("October", "November", "December", "January", "February")},
     **{m: "SW_Monsoon_May_Jun" for m in ("May", "June")},
     **{m: "Intermonsoon_Mar_Apr" for m in ("March", "April")},
@@ -102,6 +91,13 @@ def _or_consolidate_rat(df: pd.DataFrame, cols: list[str]) -> pd.Series:
     return out
 
 
+def _get_col(df: pd.DataFrame, col: str) -> pd.Series:
+    """Safely retrieve a column or return an all-NaN Series if absent."""
+    if col in df.columns:
+        return df[col]
+    return pd.Series(np.nan, index=df.index, dtype=float)
+
+
 def _safe_ratio(num: pd.Series, denom: pd.Series, min_denom: float) -> pd.Series:
     """Compute num / clip(denom, min_denom, None), preserving NaN if either operand is NaN."""
     n = pd.to_numeric(num, errors="coerce")
@@ -142,10 +138,12 @@ class ClinicalFeatureEngineer(BaseEstimator, TransformerMixin):
             out[num_col] = pd.to_numeric(out[num_col], errors="coerce")
 
         # 2. Composite ratios
-        out["NLR"] = _safe_ratio(df["N"], df["L"], min_denom=1.0)
-        out["Platelet_WBC_Ratio"] = _safe_ratio(df["Plateletcount"], df["WBCcount"], min_denom=500.0)
-        out["Shock_Index"] = _safe_ratio(df["PRad"], df["SBPadd"], min_denom=50.0)
-        out["AST_ALT_Ratio"] = _safe_ratio(df["AST"], df["ALT"], min_denom=1.0)
+        out["NLR"] = _safe_ratio(_get_col(df, "N"), _get_col(df, "L"), min_denom=1.0)
+        out["Platelet_WBC_Ratio"] = _safe_ratio(
+            _get_col(df, "Plateletcount"), _get_col(df, "WBCcount"), min_denom=500.0
+        )
+        out["Shock_Index"] = _safe_ratio(_get_col(df, "PRad"), _get_col(df, "SBPadd"), min_denom=50.0)
+        out["AST_ALT_Ratio"] = _safe_ratio(_get_col(df, "AST"), _get_col(df, "ALT"), min_denom=1.0)
 
         # 3. Consolidated binary symptom indicators
         out["Conjunctival_Suffusion"] = _or_consolidate_yes_no(df, ["Cnsuffusiononset", "Cnsuffusionad"])
@@ -211,7 +209,7 @@ class ClinicalFeatureEngineer(BaseEstimator, TransformerMixin):
         out["Exposure_Risk_Score"] = exp_score
 
         # 6. Monsoon Season
-        out["Monsoon_Season"] = df["Month"].map(MONSOON_MAP).astype("object")
+        out["Monsoon_Season"] = _get_col(df, "Month").map(MONSOON_MAP).astype("object")
 
         assert list(out.columns) == FINAL_24_FEATURES
         return out

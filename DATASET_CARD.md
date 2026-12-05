@@ -39,8 +39,15 @@ This processed dataset (`sl_leptospirosis_day1_triage.csv`, with deterministic s
 Derived from the multi-center Sri Lankan leptospirosis clinical surveillance cohort curated by researchers at **Rajarata University of Sri Lanka**, **University of Peradeniya**, and **Yale University**:
 
 - **Paper**: *Data in Brief* (Elsevier, 2022) — DOI: [`10.1016/j.dib.2022.108378`](https://doi.org/10.1016/j.dib.2022.108378)
-- **Repository**: Mendeley Data (`zmxmp42g9p`)
+- **Original Repository**: Mendeley Data (`zmxmp42g9p`)
+- **Hugging Face Dataset**: [`LahiruPramuditha2003/sl-leptospirosis-triage-app`](https://huggingface.co/datasets/LahiruPramuditha2003/sl-leptospirosis-triage-app)
+- **DagsHub MLflow Experiments**: [`sl-leptospirosis-triage-ml.mlflow`](https://dagshub.com/LahiruPramuditha2003/sl-leptospirosis-triage-ml.mlflow)
+- **GitHub Repository**: [`LahiruPramuditha2003/sl-leptospirosis-triage-ml`](https://github.com/LahiruPramuditha2003/sl-leptospirosis-triage-ml)
 - **License**: CC BY 4.0
+
+### Downstream Production Benchmark (`EBM_v3_XAI_Optuna_Tuned`)
+- **Engineered Schema**: `24` Day-1 features derived from the `100` Day-1 columns via `ClinicalFeatureEngineer` (`src/features.py`)
+- **Held-Out Test Metrics (`n = 347`)**: `ROC-AUC = 0.724`, `PR-AUC = 0.587`, `Brier Score = 0.194`, Clinical F2 Threshold = `0.289` (`Sensitivity = 0.797`, `Specificity = 0.480`)
 
 ---
 
