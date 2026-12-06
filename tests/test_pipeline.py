@@ -168,7 +168,7 @@ def test_streamlit_app_ui_flow_and_presets() -> None:
     assert at.session_state["submitted"] is False
     # Tab 1 prediction KPIs must NOT appear before submit (only Tab 3's 4 benchmark metrics exist = 4)
     tab1_metric_labels = {m.label for m in at.metric}
-    assert "Estimated Leptospirosis Risk" not in tab1_metric_labels
+    assert "Leptospirosis Probability" not in tab1_metric_labels
 
     # Verify inputs start empty
     assert at.session_state["Month"] is None
@@ -186,17 +186,17 @@ def test_streamlit_app_ui_flow_and_presets() -> None:
     assess_btn.click().run()
     assert not at.exception
     assert at.session_state["submitted"] is True
-    assert "Estimated Leptospirosis Risk" in {m.label for m in at.metric}
+    assert "Leptospirosis Probability" in {m.label for m in at.metric}
 
-    # Clear / Reset button click
-    reset_btn = [b for b in at.button if "Clear / Reset Form" in b.label][0]
+    # Reset button click
+    reset_btn = [b for b in at.button if "Reset Form" in b.label][0]
     reset_btn.click().run()
     assert not at.exception
     assert at.session_state["submitted"] is False
     assert at.session_state["Month"] is None
     assert at.session_state["Age"] is None
     assert at.session_state["WBCcount"] is None
-    assert "Estimated Leptospirosis Risk" not in {m.label for m in at.metric}
+    assert "Leptospirosis Probability" not in {m.label for m in at.metric}
 
     # Click all 3 sample presets
     preset_labels = [
@@ -210,7 +210,7 @@ def test_streamlit_app_ui_flow_and_presets() -> None:
         btn.click().run()
         assert not at.exception
         assert at.session_state["submitted"] is True
-        risk_metric = [m for m in at.metric if m.label == "Estimated Leptospirosis Risk"][0]
+        risk_metric = [m for m in at.metric if m.label == "Leptospirosis Probability"][0]
         preset_risks[p_lbl] = float(risk_metric.value.rstrip("%"))
 
     assert preset_risks["High-Risk Paddy Farmer"] > preset_risks["Ambiguous Febrile Admission"]

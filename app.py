@@ -1,4 +1,4 @@
-"""Streamlit Clinical Decision-Support App: Sri Lanka Day-1 Leptospirosis Triage."""
+"""Streamlit Clinical Decision-Support App: Ceylon Paper & Botanical Editorial Edition."""
 
 from __future__ import annotations
 
@@ -21,94 +21,303 @@ HF_URL = "https://huggingface.co/datasets/LahiruPramuditha2003/sl-leptospirosis-
 DAGSHUB_URL = "https://dagshub.com/LahiruPramuditha2003/sl-leptospirosis-triage-ml.mlflow"
 GITHUB_URL = "https://github.com/LahiruPramuditha2003/sl-leptospirosis-triage-ml"
 
+# Ceylon Paper & Botanical Palette
+PAPER_BG = "#F7F5F0"
+STONE_BG = "#EFECE4"
+CARD_WHITE = "#FFFFFF"
+BORDER_SAND = "#DFD9CE"
+GRID_WARM = "#E5E0D8"
+INK_CHARCOAL = "#1E1E1C"
+INK_MUTED = "#5C5B55"
+PINE_PRIMARY = "#1B4332"
+PINE_SAGE = "#2D6A4F"
+TERRACOTTA = "#B5382A"
+OCHRE_MOD = "#9A6700"
+
 st.set_page_config(
-    page_title="Sri Lanka Leptospirosis Day-1 Clinical Triage",
+    page_title="Day-1 Leptospirosis Triage — Sri Lanka Clinical Decision Support",
     page_icon="🩺",
     layout="wide",
 )
 
-CUSTOM_CSS = """
+EDITORIAL_CSS = """
 <style>
-.hero-banner {
-    background: linear-gradient(135deg, #0F2942 0%, #0F766E 100%);
-    color: #FFFFFF;
-    padding: 1.35rem 1.6rem;
-    border-radius: 12px;
-    margin-bottom: 1.1rem;
-    box-shadow: 0 4px 14px rgba(15, 41, 66, 0.14);
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #1E1E1C;
 }
-.hero-title {
-    font-size: 1.65rem;
-    font-weight: 700;
-    margin: 0 0 0.35rem 0;
-    color: #FFFFFF;
+
+.stApp {
+    background-color: #F7F5F0;
 }
-.hero-subtitle {
-    font-size: 0.96rem;
-    color: #E2E8F0;
-    margin: 0 0 0.75rem 0;
+
+[data-testid="stSidebar"] {
+    background-color: #EFECE4;
+    border-right: 1px solid #DFD9CE;
 }
-.pill-row {
+
+h1, h2, h3, .editorial-serif {
+    font-family: 'Newsreader', Georgia, "Times New Roman", serif !important;
+    color: #1E1E1C !important;
+    letter-spacing: -0.015em;
+}
+
+code, .mono-pill, .mono-hint, [data-testid="stMetricDelta"] {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important;
+}
+
+/* Masthead Header */
+.masthead {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.55rem;
-}
-.pill-link {
-    display: inline-block;
-    background: rgba(255, 255, 255, 0.16);
-    color: #FFFFFF !important;
-    text-decoration: none !important;
-    padding: 0.28rem 0.75rem;
-    border-radius: 999px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-}
-.pill-link:hover {
-    background: rgba(255, 255, 255, 0.28);
-}
-.step-card {
-    background: rgba(20, 184, 166, 0.12);
-    color: var(--text-color);
-    border: 1px solid rgba(20, 184, 166, 0.35);
-    border-left: 5px solid #14B8A6;
-    border-radius: 10px;
-    padding: 0.75rem 1rem;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    padding: 0.4rem 0 1.05rem 0;
     margin-bottom: 0.85rem;
+    border-bottom: 1px solid #DFD9CE;
 }
-.step-card strong {
-    color: var(--text-color);
-    font-size: 1.02rem;
+.masthead-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: #1B4332;
+    margin-bottom: 0.25rem;
+}
+.masthead-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 2.05rem;
+    font-weight: 600;
+    line-height: 1.15;
+    color: #1E1E1C;
+    margin: 0 0 0.28rem 0;
+}
+.masthead-sub {
+    font-size: 0.94rem;
+    color: #5C5B55;
+    margin: 0;
+    max-width: 720px;
+}
+.pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+}
+.editorial-pill {
+    display: inline-block;
+    background: #FFFFFF;
+    color: #1E1E1C !important;
+    text-decoration: none !important;
+    border: 1px solid #DFD9CE;
+    border-radius: 999px;
+    padding: 0.32rem 0.8rem;
+    font-size: 0.79rem;
+    font-weight: 600;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+.editorial-pill:hover {
+    border-color: #1B4332;
+    color: #1B4332 !important;
+}
+
+/* Editorial Underline Tabs */
+[data-baseweb="tab-list"] {
+    gap: 1.5rem;
+    border-bottom: 1px solid #DFD9CE;
+    background-color: transparent;
+}
+[data-baseweb="tab"] {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+    color: #5C5B55 !important;
+    background-color: transparent !important;
+    padding: 0.55rem 0.15rem !important;
+    border-bottom: 2px solid transparent !important;
+}
+[data-baseweb="tab"][aria-selected="true"] {
+    color: #1B4332 !important;
+    border-bottom: 2px solid #1B4332 !important;
+}
+[data-baseweb="tab-highlight"] {
+    background-color: #1B4332 !important;
+}
+
+/* Flat Crisp White Editorial Cards for st.container(border=True) */
+[data-testid="stVerticalBlockBorderWrapper"] > div:has(> [data-testid="stVerticalBlock"]) {
+    background-color: #FFFFFF;
+    border: 1px solid #DFD9CE !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+
+.card-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #1B4332;
+    border-bottom: 1px solid #EFECE4;
+    padding-bottom: 0.45rem;
+    margin-bottom: 0.75rem;
+}
+
+.mono-hint {
+    font-size: 0.78rem;
+    color: #5C5B55;
+    margin-bottom: 0.65rem;
+}
+
+/* Minimalist KPI Metric Cards */
+[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #DFD9CE;
+    border-radius: 8px;
+    padding: 0.95rem 1.1rem;
+}
+[data-testid="stMetricLabel"] {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #5C5B55 !important;
+}
+[data-testid="stMetricValue"] {
+    font-family: 'Newsreader', Georgia, serif !important;
+    font-size: 2.0rem !important;
+    font-weight: 600 !important;
+    color: #1E1E1C !important;
+}
+[data-testid="stMetricDelta"] {
+    font-size: 0.76rem !important;
+}
+
+/* Editorial Verdict Strip */
+.verdict-card {
+    background: #FFFFFF;
+    border: 1px solid #DFD9CE;
+    border-radius: 8px;
+    padding: 1.05rem 1.25rem;
+    margin-bottom: 1rem;
 }
 .verdict-high {
-    background: rgba(220, 38, 38, 0.13);
-    border: 1px solid rgba(220, 38, 38, 0.40);
-    border-left: 6px solid #EF4444;
-    border-radius: 10px;
-    padding: 1.05rem 1.25rem;
-    margin-bottom: 1rem;
-    color: var(--text-color);
+    border-left: 5px solid #B5382A;
 }
 .verdict-mod {
-    background: rgba(217, 119, 6, 0.14);
-    border: 1px solid rgba(217, 119, 6, 0.42);
-    border-left: 6px solid #F59E0B;
-    border-radius: 10px;
-    padding: 1.05rem 1.25rem;
-    margin-bottom: 1rem;
-    color: var(--text-color);
+    border-left: 5px solid #9A6700;
 }
 .verdict-low {
-    background: rgba(16, 185, 129, 0.13);
-    border: 1px solid rgba(16, 185, 129, 0.40);
-    border-left: 6px solid #10B981;
-    border-radius: 10px;
-    padding: 1.05rem 1.25rem;
-    margin-bottom: 1rem;
-    color: var(--text-color);
+    border-left: 5px solid #2D6A4F;
 }
-.verdict-high h3, .verdict-mod h3, .verdict-low h3 {
-    color: var(--text-color);
+.verdict-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.73rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+}
+.verdict-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: #1E1E1C;
+    margin: 0 0 0.35rem 0;
+}
+.verdict-body {
+    font-size: 0.92rem;
+    color: #1E1E1C;
+    margin: 0 0 0.55rem 0;
+    line-height: 1.5;
+}
+.mono-pill {
+    display: inline-block;
+    background: #F7F5F0;
+    border: 1px solid #DFD9CE;
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.74rem;
+    color: #5C5B55;
+}
+
+/* Buttons */
+button[kind="primary"] {
+    background-color: #1B4332 !important;
+    border: 1px solid #1B4332 !important;
+    color: #FFFFFF !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+}
+button[kind="primary"]:hover {
+    background-color: #2D6A4F !important;
+    border-color: #2D6A4F !important;
+}
+button[kind="secondary"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #DFD9CE !important;
+    color: #1E1E1C !important;
+    border-radius: 6px !important;
+    font-weight: 500 !important;
+    text-align: left !important;
+}
+button[kind="secondary"]:hover {
+    border-color: #1B4332 !important;
+    color: #1B4332 !important;
+}
+
+/* Sidebar preset sub-caption & footer */
+.preset-sub {
+    font-size: 0.75rem;
+    color: #5C5B55;
+    margin: -0.35rem 0 0.55rem 0.15rem;
+    line-height: 1.35;
+}
+.sidebar-spec {
+    background: #F7F5F0;
+    border: 1px solid #DFD9CE;
+    border-radius: 6px;
+    padding: 0.65rem 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.71rem;
+    color: #5C5B55;
+    line-height: 1.5;
+}
+
+/* Editorial Insight Cards */
+.insight-card {
+    background: #FFFFFF;
+    border: 1px solid #DFD9CE;
+    border-top: 3px solid #1B4332;
+    border-radius: 8px;
+    padding: 0.95rem 1.05rem;
+    height: 100%;
+}
+.insight-card h4 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.08rem;
+    margin: 0 0 0.4rem 0;
+    color: #1E1E1C;
+}
+.insight-card p {
+    font-size: 0.87rem;
+    color: #5C5B55;
+    margin: 0;
+    line-height: 1.48;
+}
+.disclaimer-box {
+    background: #FFFFFF;
+    border: 1px solid #DFD9CE;
+    border-left: 5px solid #9A6700;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    font-size: 0.9rem;
+    color: #1E1E1C;
 }
 </style>
 """
@@ -360,14 +569,12 @@ def build_engineered_patient_df(fe: Any) -> tuple[pd.DataFrame, int]:
     raw_cols = list(fe.feature_names_in_)
     row: dict[str, Any] = {col: np.nan for col in raw_cols}
 
-    # Step 1: Patient & Monsoon Context
     row["Month"] = st.session_state["Month"] if st.session_state["Month"] else np.nan
     row["Age"] = _to_float_or_nan(st.session_state["Age"])
     row["Sex"] = st.session_state["Sex"] if st.session_state["Sex"] else np.nan
     care_label = st.session_state["care_setting"]
     row["OPD"] = CARE_SETTING_MAP[care_label] if care_label in CARE_SETTING_MAP else np.nan
 
-    # Step 2: Exposures
     poss = st.session_state["Possibleexposure"]
     row["Possibleexposure"] = poss if poss in {"Yes", "No"} else np.nan
     for exp_col in ("Paddyfieldexposure", "Floodexposure", "Wetsoilexposure", "Stagnantwaterexposure"):
@@ -379,7 +586,6 @@ def build_engineered_patient_df(fe: Any) -> tuple[pd.DataFrame, int]:
     bf_lbl = st.session_state["barefoot_label"]
     row["Walkingbarefootoutdoor"] = BAREFOOT_OPTIONS_MAP[bf_lbl] if bf_lbl in BAREFOOT_OPTIONS_MAP else np.nan
 
-    # Day-1 Signs & Symptoms
     row["Cnsuffusionad"] = "Yes" if st.session_state["sym_conj"] else "No"
     row["Musclepainad"] = "Yes" if st.session_state["sym_myalgia"] else "No"
     row["Neckstiffnessad"] = "Yes" if st.session_state["sym_neck"] else "No"
@@ -391,7 +597,6 @@ def build_engineered_patient_df(fe: Any) -> tuple[pd.DataFrame, int]:
     row["Vomitingadmission"] = "Yes" if st.session_state["sym_vomit"] else "No"
     row["Bleedingad"] = "Yes" if st.session_state["sym_bleeding"] else "No"
 
-    # Step 3: Optional Labs & Vitals
     labs_provided = 0
     for col in OPTIONAL_LAB_KEYS:
         val = st.session_state[col]
@@ -415,7 +620,7 @@ def format_term_label(term_name: str, X_24: pd.DataFrame) -> str:
     if term_name in X_24.columns:
         val = X_24[term_name].iloc[0]
         if pd.isna(val):
-            return f"{label} [Not Provided]"
+            return f"{label} [Pending / Inferred]"
         if isinstance(val, (int, float, np.number)):
             if term_name in {"Conjunctival_Suffusion", "Myalgia_Tenderness", "Jaundice_Any", "Renal_Oliguria"}:
                 return f"{label}: {'Present' if val == 1 else 'Absent'}"
@@ -426,17 +631,49 @@ def format_term_label(term_name: str, X_24: pd.DataFrame) -> str:
     return label
 
 
-def format_plain_driver(term_name: str, score: float, X_24: pd.DataFrame) -> str:
-    """Create concise plain-English explanation bullet for a single EBM term."""
+def format_plain_driver(term_name: str, score: float, X_24: pd.DataFrame, dot_color: str) -> str:
+    """Create editorial HTML bullet with terracotta/pine dot for local risk drivers."""
     lbl = format_term_label(term_name, X_24)
-    direction = "increases risk" if score >= 0 else "reduces risk"
-    return f"**{lbl}** — {direction} (`{score:+.3f}` log-odds)"
+    direction = "increases risk" if score >= 0 else "lowers risk"
+    return (
+        f'<div style="margin-bottom:0.52rem; font-size:0.9rem; line-height:1.45;">'
+        f'<span style="color:{dot_color}; font-size:0.85rem; margin-right:0.4rem;">●</span>'
+        f'<strong>{lbl}</strong> — {direction} '
+        f'<span class="mono-pill" style="padding:0.08rem 0.45rem; font-size:0.75rem;">{score:+.3f}</span>'
+        f"</div>"
+    )
+
+
+def _editorial_plot_layout(fig: go.Figure, title: str, x_title: str, y_title: str, height: int = 420) -> go.Figure:
+    fig.update_layout(
+        title=dict(text=title, font=dict(family="Newsreader, Georgia, serif", size=16, color=INK_CHARCOAL)),
+        xaxis=dict(
+            title=x_title,
+            gridcolor=GRID_WARM,
+            zerolinecolor=BORDER_SAND,
+            tickfont=dict(family="Plus Jakarta Sans, sans-serif", size=11, color=INK_MUTED),
+            title_font=dict(family="Plus Jakarta Sans, sans-serif", size=12, color=INK_MUTED),
+        ),
+        yaxis=dict(
+            title=y_title,
+            gridcolor=GRID_WARM,
+            zerolinecolor=BORDER_SAND,
+            tickfont=dict(family="Plus Jakarta Sans, sans-serif", size=11, color=INK_CHARCOAL),
+            title_font=dict(family="Plus Jakarta Sans, sans-serif", size=12, color=INK_MUTED),
+        ),
+        font=dict(family="Plus Jakarta Sans, sans-serif", color=INK_CHARCOAL),
+        paper_bgcolor=CARD_WHITE,
+        plot_bgcolor=CARD_WHITE,
+        height=height,
+        margin=dict(l=14, r=32, t=48, b=38),
+    )
+    return fig
 
 
 def render_local_explanation_chart(df_loc: pd.DataFrame) -> go.Figure:
-    """Render horizontal Plotly bar chart of top 12 log-odds contributions."""
+    """Render editorial Plotly local log-odds contribution bar chart."""
     top = df_loc.sort_values("abs_score", ascending=False).head(12).sort_values("score", ascending=True)
-    colors = ["#DC2626" if s >= 0 else "#0F766E" for s in top["score"]]
+    colors = [TERRACOTTA if s >= 0 else PINE_SAGE for s in top["score"]]
 
     fig = go.Figure(
         go.Bar(
@@ -446,27 +683,25 @@ def render_local_explanation_chart(df_loc: pd.DataFrame) -> go.Figure:
             marker_color=colors,
             text=[f"{s:+.3f}" for s in top["score"]],
             textposition="outside",
+            textfont=dict(family="JetBrains Mono, monospace", size=10.5, color=INK_CHARCOAL),
             hovertemplate="%{y}<br>Log-Odds Impact: %{x:+.4f}<extra></extra>",
         )
     )
-    fig.add_vline(x=0.0, line_width=1.2, line_dash="dash", line_color="rgba(148, 163, 184, 0.75)")
-    max_abs = max(0.2, float(top["abs_score"].max()) * 1.32)
-    fig.update_layout(
-        title="Patient-Specific Feature Contributions (Top 12)",
-        xaxis_title="Log-Odds Impact (Red = Higher Risk | Teal = Lower Risk)",
-        yaxis_title="",
-        xaxis=dict(range=[-max_abs, max_abs], gridcolor="rgba(148, 163, 184, 0.22)"),
-        yaxis=dict(gridcolor="rgba(148, 163, 184, 0.16)"),
+    fig.add_vline(x=0.0, line_width=1.2, line_dash="dash", line_color=INK_MUTED)
+    max_abs = max(0.22, float(top["abs_score"].max()) * 1.34)
+    _editorial_plot_layout(
+        fig,
+        title="Local Log-Odds Contributions (Top 12 Terms)",
+        x_title="Log-Odds Contribution  (Terracotta = Increases Risk  |  Pine = Protective)",
+        y_title="",
         height=430,
-        margin=dict(l=10, r=35, t=45, b=35),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
     )
+    fig.update_xaxes(range=[-max_abs, max_abs])
     return fig
 
 
 def render_global_shape_figure(ebm: Any, term_name: str) -> go.Figure:
-    """Render interactive Plotly 1D shape curve or 2D interaction heatmap for selected EBM term."""
+    """Render Ceylon Paper & Botanical themed 1D shape curve or 2D interaction heatmap."""
     global_exp = ebm.explain_global()
     term_idx = list(ebm.term_names_).index(term_name)
     data = global_exp.data(term_idx)
@@ -485,21 +720,19 @@ def render_global_shape_figure(ebm: Any, term_name: str) -> go.Figure:
                 z=z,
                 x=right_names,
                 y=left_names,
-                colorscale="RdBu_r",
+                colorscale=[[0.0, PINE_SAGE], [0.5, PAPER_BG], [1.0, TERRACOTTA]],
                 zmid=0.0,
-                colorbar=dict(title="Log-Odds"),
+                colorbar=dict(title="Log-Odds", tickfont=dict(family="JetBrains Mono, monospace", size=10)),
             )
         )
         left_t, right_t = term_name.split(" & ", 1)
-        fig.update_layout(
-            title=f"Learned 2D Interaction Surface: {term_name}",
-            xaxis_title=CLINICAL_LABELS.get(right_t, right_t),
-            yaxis_title=CLINICAL_LABELS.get(left_t, left_t),
-            height=430,
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(0,0,0,0)",
+        return _editorial_plot_layout(
+            fig,
+            title=f"Learned 2D Interaction: {term_name}",
+            x_title=CLINICAL_LABELS.get(right_t, right_t),
+            y_title=CLINICAL_LABELS.get(left_t, left_t),
+            height=420,
         )
-        return fig
 
     scores = np.asarray(data["scores"], dtype=float)
     lower = np.asarray(data.get("lower_bounds", scores), dtype=float)
@@ -515,9 +748,9 @@ def render_global_shape_figure(ebm: Any, term_name: str) -> go.Figure:
                 x=np.concatenate([x_vals, x_vals[::-1]]),
                 y=np.concatenate([upper, lower[::-1]]),
                 fill="toself",
-                fillcolor="rgba(220, 38, 38, 0.20)",
+                fillcolor="rgba(27, 67, 50, 0.13)",
                 line=dict(color="rgba(255,255,255,0)"),
-                name="95% Bagging Band",
+                name="95% Outer-Bag Band",
                 hoverinfo="skip",
             )
         )
@@ -527,13 +760,13 @@ def render_global_shape_figure(ebm: Any, term_name: str) -> go.Figure:
                 y=scores,
                 mode="lines",
                 line_shape="hv",
-                line=dict(color="#EF4444", width=2.5),
+                line=dict(color=PINE_PRIMARY, width=2.4),
                 name="Risk Score (Log-Odds)",
             )
         )
     else:
         cats = [str(c) for c in data["names"]]
-        colors = ["#DC2626" if s >= 0 else "#14B8A6" for s in scores]
+        colors = [TERRACOTTA if s >= 0 else PINE_SAGE for s in scores]
         fig.add_trace(
             go.Bar(
                 x=cats,
@@ -542,6 +775,7 @@ def render_global_shape_figure(ebm: Any, term_name: str) -> go.Figure:
                 error_y=dict(
                     type="data",
                     symmetric=False,
+                    color=INK_MUTED,
                     array=np.maximum(0.0, upper - scores),
                     arrayminus=np.maximum(0.0, scores - lower),
                 ),
@@ -549,99 +783,100 @@ def render_global_shape_figure(ebm: Any, term_name: str) -> go.Figure:
             )
         )
 
-    fig.add_hline(y=0.0, line_dash="dash", line_color="rgba(148, 163, 184, 0.75)", line_width=1.1)
-    fig.update_layout(
-        title=f"{CLINICAL_LABELS.get(term_name, term_name)} ({term_name}) | Missing bin = {miss_score:+.3f}",
-        xaxis_title=term_name,
-        yaxis_title="Log-Odds Contribution",
-        xaxis=dict(gridcolor="rgba(148, 163, 184, 0.22)"),
-        yaxis=dict(gridcolor="rgba(148, 163, 184, 0.22)"),
-        height=430,
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
+    fig.add_hline(y=0.0, line_dash="dash", line_color=INK_MUTED, line_width=1.1)
+    return _editorial_plot_layout(
+        fig,
+        title=f"{CLINICAL_LABELS.get(term_name, term_name)} ({term_name})  ·  Missing bin = {miss_score:+.3f}",
+        x_title=term_name,
+        y_title="Log-Odds Contribution",
+        height=420,
     )
-    return fig
 
 
 def main() -> None:
-    st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
+    st.markdown(EDITORIAL_CSS, unsafe_allow_html=True)
     init_session_state()
     fe, ebm, metadata = load_artifacts()
     prog_df, fair_df = load_reports()
     clin_thr = float(metadata["clinical_f2_threshold"])
 
     # -------------------------------------------------------------------------
-    # SIDEBAR CONTROLS
+    # STREAMLINED SIDEBAR (WARM STONE #EFECE4)
     # -------------------------------------------------------------------------
     with st.sidebar:
-        st.markdown("### 🩺 CM3720 Clinical ML")
-        st.caption("Day-1 Leptospirosis Triage Support — Sri Lanka Multi-Hospital Cohort")
+        st.markdown("### Triage Configuration")
 
-        st.markdown("#### Decision Threshold Mode")
+        st.markdown("**Operating Threshold**")
         mode = st.radio(
-            "Threshold Mode",
+            "Operating Threshold",
             options=[
-                f"Clinical Screening Mode (Threshold = {clin_thr*100:.1f}% — High Sensitivity, 79.7% Recall)",
-                "Standard Mode (Threshold = 50.0% — High Specificity, 90.4%)",
+                f"Clinical Screening ({clin_thr*100:.1f}% — High Sensitivity)",
+                "Standard Confirmation (50.0% — High Specificity)",
             ],
             index=0,
             label_visibility="collapsed",
         )
-        if "Clinical Screening Mode" in mode:
+        if "Clinical Screening" in mode:
             active_threshold = clin_thr
-            st.caption(
-                f"Flags patients above **{clin_thr*100:.1f}%** risk to catch **~80%** of true leptospirosis cases early (F2-optimized triage)."
-            )
+            st.caption(f"Flags cases ≥ {clin_thr*100:.1f}% risk to capture 79.7% of true leptospirosis admissions (F2-calibrated).")
         else:
             active_threshold = 0.50
-            st.caption(
-                "Flags only high-certainty cases above **50.0%** risk, minimizing false alarms (**90.4%** specificity) at the cost of missed early cases."
-            )
+            st.caption("Flags only high-certainty cases ≥ 50.0% risk (90.4% specificity; fewer false positives).")
 
         st.divider()
-        st.markdown("#### Sample Sri Lankan Patient Cases")
-        st.caption("Load a realistic patient profile to explore live predictions and local explanations:")
+        st.markdown("**Sample Sri Lankan Cases**")
         st.button(
-            "🌾 High-Risk Paddy Farmer (Nov)",
+            "1. High-Risk Paddy Farmer — Nov",
             on_click=apply_preset,
             args=("high_risk",),
             width="stretch",
         )
+        st.markdown('<div class="preset-sub">42M inward, NE monsoon, paddy/flood exposure, neck stiffness, platelets 68k, Cr 168</div>', unsafe_allow_html=True)
+
         st.button(
-            "🏥 Ambiguous Febrile Admission (Jun)",
+            "2. Ambiguous Febrile Admission — Jun",
             on_click=apply_preset,
             args=("moderate",),
             width="stretch",
         )
+        st.markdown('<div class="preset-sub">34M inward, SW monsoon, myalgia & headache, partial labs (ALT/vitals pending)</div>', unsafe_allow_html=True)
+
         st.button(
-            "🌿 Low-Risk Dry-Season Fever (Jul)",
+            "3. Low-Risk Dry-Season Fever — Jul",
             on_click=apply_preset,
             args=("low_risk",),
             width="stretch",
         )
+        st.markdown('<div class="preset-sub">27F OPD, dry season, no exposure or hallmark signs, normal FBC & creatinine</div>', unsafe_allow_html=True)
 
         st.divider()
-        st.markdown("#### Project Resources")
         st.markdown(
-            f"- 🤗 [Hugging Face Dataset]({HF_URL})\n"
-            f"- 📊 [DagsHub MLflow]({DAGSHUB_URL})\n"
-            f"- 💻 [GitHub Repository]({GITHUB_URL})"
+            '<div class="sidebar-spec">'
+            '<strong>MODEL SPECIFICATION</strong><br/>'
+            'EBM GA²M &bull; 24 Features<br/>'
+            'Test ROC-AUC 0.724 &bull; PR-AUC 0.587<br/>'
+            'Native Missing-Lab Support'
+            '</div>',
+            unsafe_allow_html=True,
         )
 
     # -------------------------------------------------------------------------
-    # HEADER BANNER
+    # EDITORIAL MASTHEAD HEADER
     # -------------------------------------------------------------------------
     st.markdown(
         f"""
-        <div class="hero-banner">
-            <div class="hero-title">🩺 Sri Lanka Day-1 Leptospirosis Clinical Triage</div>
-            <div class="hero-subtitle">
-                Glass-box Explainable Boosting Machine estimating Day-1 Leptospirosis risk from admission history, symptoms, and routine blood/biochem tests.
+        <div class="masthead">
+            <div>
+                <div class="masthead-eyebrow">Sri Lanka Clinical Decision Support &bull; CM3720</div>
+                <div class="masthead-title">Day-1 Leptospirosis Triage</div>
+                <p class="masthead-sub">
+                    Glass-box Explainable Boosting Machine risk stratification from routine admission context, symptoms, and blood panels.
+                </p>
             </div>
-            <div class="pill-row">
-                <a class="pill-link" href="{HF_URL}" target="_blank">🤗 Dataset</a>
-                <a class="pill-link" href="{DAGSHUB_URL}" target="_blank">📊 MLflow Experiments</a>
-                <a class="pill-link" href="{GITHUB_URL}" target="_blank">💻 GitHub</a>
+            <div class="pill-group">
+                <a class="editorial-pill" href="{HF_URL}" target="_blank">Hugging Face Dataset</a>
+                <a class="editorial-pill" href="{DAGSHUB_URL}" target="_blank">MLflow (DagsHub)</a>
+                <a class="editorial-pill" href="{GITHUB_URL}" target="_blank">GitHub</a>
             </div>
         </div>
         """,
@@ -650,251 +885,126 @@ def main() -> None:
 
     tab1, tab2, tab3, tab4 = st.tabs(
         [
-            "1. Live Day-1 Triage",
-            "2. How XAI Improved the Model",
-            "3. Model Benchmarks & Fairness",
-            "4. Dataset, MLOps & Disclaimer",
+            "Live Day-1 Triage",
+            "XAI & Model Evolution",
+            "Benchmarks & Fairness",
+            "Dataset & MLOps",
         ]
     )
 
     # =========================================================================
-    # TAB 1: LIVE DAY-1 TRIAGE (EMPTY BY DEFAULT + EXPLICIT SUBMIT)
+    # TAB 1: LIVE DAY-1 TRIAGE (3 EDITORIAL CARDS + EXPLICIT SUBMIT)
     # =========================================================================
     with tab1:
-        c_left, c_mid, c_right = st.columns([1.0, 1.15, 1.15], gap="medium")
+        c_left, c_mid, c_right = st.columns([1.0, 1.18, 1.18], gap="medium")
 
         with c_left:
-            st.markdown('<div class="step-card"><strong>Step 1 — Patient & Monsoon Context</strong></div>', unsafe_allow_html=True)
-            st.selectbox(
-                "Admission Month",
-                options=MONTH_OPTIONS,
-                index=None,
-                placeholder="Select month...",
-                key="Month",
-                help="Leptospirosis peaks during Sri Lanka's NE/SW monsoon & paddy seasons.",
-            )
-            st.number_input(
-                "Age (years)",
-                min_value=1,
-                max_value=110,
-                step=1,
-                value=None,
-                placeholder="e.g., 42",
-                key="Age",
-                help="Patient age in completed years.",
-            )
-            st.selectbox(
-                "Biological Sex",
-                options=["Male", "Female"],
-                index=None,
-                placeholder="Select...",
-                key="Sex",
-                help="Patient biological sex recorded at admission.",
-            )
-            st.selectbox(
-                "Hospital Care Setting",
-                options=list(CARE_SETTING_MAP.keys()),
-                index=None,
-                placeholder="Select...",
-                key="care_setting",
-                help="Whether the patient was admitted to an inpatient ward or evaluated in OPD.",
-            )
+            with st.container(border=True):
+                st.markdown('<div class="card-kicker">01 &middot; Patient &amp; Monsoon Context</div>', unsafe_allow_html=True)
+                st.selectbox(
+                    "Admission Month",
+                    options=MONTH_OPTIONS,
+                    index=None,
+                    placeholder="Select month...",
+                    key="Month",
+                    help="Leptospirosis peaks during Sri Lanka's NE/SW monsoon & paddy seasons.",
+                )
+                st.number_input(
+                    "Age (years)",
+                    min_value=1,
+                    max_value=110,
+                    step=1,
+                    value=None,
+                    placeholder="e.g., 42",
+                    key="Age",
+                    help="Patient age in completed years.",
+                )
+                st.selectbox(
+                    "Biological Sex",
+                    options=["Male", "Female"],
+                    index=None,
+                    placeholder="Select...",
+                    key="Sex",
+                    help="Biological sex recorded at admission.",
+                )
+                st.selectbox(
+                    "Hospital Care Setting",
+                    options=list(CARE_SETTING_MAP.keys()),
+                    index=None,
+                    placeholder="Select...",
+                    key="care_setting",
+                    help="Inpatient hospital ward admission vs. outpatient clinic (OPD).",
+                )
 
         with c_mid:
-            st.markdown('<div class="step-card"><strong>Step 2 — Exposures & Day-1 Symptoms</strong></div>', unsafe_allow_html=True)
-            st.selectbox(
-                "Any Mud, Paddy, Flood, or Rodent Exposure?",
-                options=["Yes", "No", "Unknown"],
-                index=None,
-                placeholder="Select...",
-                key="Possibleexposure",
-                help="Any suspected contact with paddy fields, floodwater, wet soil, or rodents within 2–3 weeks.",
-            )
+            with st.container(border=True):
+                st.markdown('<div class="card-kicker">02 &middot; Exposures &amp; Day-1 Clinical Signs</div>', unsafe_allow_html=True)
+                st.selectbox(
+                    "Any Mud, Paddy, Flood, or Rodent Exposure?",
+                    options=["Yes", "No", "Unknown"],
+                    index=None,
+                    placeholder="Select...",
+                    key="Possibleexposure",
+                    help="Suspected contact with paddy fields, floodwater, wet soil, or rodents within 2–3 weeks.",
+                )
 
-            with st.expander("Optional: Specific Sri Lankan Exposure Details", expanded=False):
-                st.selectbox("Worked in or Visited Paddy Field?", ["Yes", "No"], index=None, placeholder="Select...", key="Paddyfieldexposure")
-                st.selectbox("Floodwater Contact?", ["Yes", "No"], index=None, placeholder="Select...", key="Floodexposure")
-                st.selectbox("Wet Soil / Mud Contact?", ["Yes", "No"], index=None, placeholder="Select...", key="Wetsoilexposure")
-                st.selectbox("Stagnant Water Contact?", ["Yes", "No"], index=None, placeholder="Select...", key="Stagnantwaterexposure")
-                st.selectbox("Rodents / Rats Seen at Home?", list(RAT_OPTIONS_MAP.keys()), index=None, placeholder="Select...", key="rat_home_label")
-                st.selectbox("Walking Barefoot Outdoors?", list(BAREFOOT_OPTIONS_MAP.keys()), index=None, placeholder="Select...", key="barefoot_label")
+                with st.expander("Optional: Specific Sri Lankan Exposure Details", expanded=False):
+                    st.selectbox("Worked in or Visited Paddy Field?", ["Yes", "No"], index=None, placeholder="Select...", key="Paddyfieldexposure")
+                    st.selectbox("Floodwater Contact?", ["Yes", "No"], index=None, placeholder="Select...", key="Floodexposure")
+                    st.selectbox("Wet Soil / Mud Contact?", ["Yes", "No"], index=None, placeholder="Select...", key="Wetsoilexposure")
+                    st.selectbox("Stagnant Water Contact?", ["Yes", "No"], index=None, placeholder="Select...", key="Stagnantwaterexposure")
+                    st.selectbox("Rodents / Rats Seen at Home?", list(RAT_OPTIONS_MAP.keys()), index=None, placeholder="Select...", key="rat_home_label")
+                    st.selectbox("Walking Barefoot Outdoors?", list(BAREFOOT_OPTIONS_MAP.keys()), index=None, placeholder="Select...", key="barefoot_label")
 
-            st.markdown("**Day-1 Clinical Signs & Symptoms** *(check all present)*:")
-            s_a, s_b = st.columns(2)
-            with s_a:
-                st.checkbox(
-                    "Red Eyes Without Pus (Conjunctival Suffusion)",
-                    key="sym_conj",
-                    help="Non-purulent conjunctival redness — classic early leptospirosis sign.",
-                )
-                st.checkbox(
-                    "Severe Calf / Muscle Pain (Myalgia)",
-                    key="sym_myalgia",
-                    help="Myalgia or muscle tenderness, especially calves and lower back.",
-                )
-                st.checkbox(
-                    "Neck Stiffness (Meningeal Irritation)",
-                    key="sym_neck",
-                    help="Pain or resistance on neck flexion at admission.",
-                )
-                st.checkbox(
-                    "Upper-Right Abdominal / Liver Tenderness",
-                    key="sym_hepatic",
-                    help="Right upper quadrant / hepatic tenderness on palpation.",
-                )
-                st.checkbox(
-                    "Yellowing of Eyes or Skin (Jaundice)",
-                    key="sym_jaundice",
-                    help="Scleral icterus or cutaneous jaundice.",
-                )
-            with s_b:
-                st.checkbox(
-                    "Markedly Reduced Urine Output (Oliguria)",
-                    key="sym_oliguria",
-                    help="Oliguria or anuria signaling acute kidney injury.",
-                )
-                st.checkbox(
-                    "Chills or Rigors",
-                    key="sym_rigors",
-                    help="Shivering or rigors on Day 1.",
-                )
-                st.checkbox(
-                    "Headache",
-                    key="sym_headache",
-                    help="Acute frontal or retro-orbital headache.",
-                )
-                st.checkbox(
-                    "Nausea or Vomiting",
-                    key="sym_vomit",
-                    help="Nausea or vomiting present on admission.",
-                )
-                st.checkbox(
-                    "Any Bleeding (Gums, Nose, Skin)",
-                    key="sym_bleeding",
-                    help="Epistaxis, gum bleeding, petechiae, or hemoptysis.",
-                )
+                st.markdown("**Day-1 Clinical Signs & Symptoms** *(check all present)*:")
+                s_a, s_b = st.columns(2)
+                with s_a:
+                    st.checkbox("Red Eyes Without Pus (Conjunctival Suffusion)", key="sym_conj", help="Non-purulent conjunctival redness.")
+                    st.checkbox("Severe Calf / Muscle Pain (Myalgia)", key="sym_myalgia", help="Myalgia or calf tenderness.")
+                    st.checkbox("Neck Stiffness (Meningeal Irritation)", key="sym_neck", help="Pain or stiffness on neck flexion.")
+                    st.checkbox("Upper-Right Abdominal / Liver Tenderness", key="sym_hepatic", help="Right upper quadrant tenderness.")
+                    st.checkbox("Yellowing of Eyes or Skin (Jaundice)", key="sym_jaundice", help="Scleral icterus or jaundice.")
+                with s_b:
+                    st.checkbox("Markedly Reduced Urine Output (Oliguria)", key="sym_oliguria", help="Oliguria or anuria.")
+                    st.checkbox("Chills or Rigors", key="sym_rigors", help="Rigors or chills on Day 1.")
+                    st.checkbox("Headache", key="sym_headache", help="Acute headache at presentation.")
+                    st.checkbox("Nausea or Vomiting", key="sym_vomit", help="Nausea or vomiting on admission.")
+                    st.checkbox("Any Bleeding (Gums, Nose, Skin)", key="sym_bleeding", help="Mucosal or cutaneous bleeding.")
 
         with c_right:
-            st.markdown('<div class="step-card"><strong>Step 3 — Optional Day-1 Blood & Vital Tests</strong></div>', unsafe_allow_html=True)
-            st.caption("Our Explainable Boosting Machine handles missing tests natively — enter whatever results you have and leave pending tests blank.")
-
-            r1a, r1b = st.columns(2)
-            with r1a:
-                st.number_input(
-                    "White Blood Cells (cells/µL)",
-                    min_value=500.0,
-                    max_value=100000.0,
-                    step=100.0,
-                    value=None,
-                    placeholder="e.g., 8500 (Normal: 4,000–11,000)",
-                    key="WBCcount",
-                    help="Total WBC count on admission.",
+            with st.container(border=True):
+                st.markdown('<div class="card-kicker">03 &middot; Optional Day-1 Blood &amp; Vital Labs &mdash; Leave Blank if Pending</div>', unsafe_allow_html=True)
+                st.markdown(
+                    '<div class="mono-hint">EBM handles missing tests natively — enter available values and leave pending labs blank.</div>',
+                    unsafe_allow_html=True,
                 )
-                st.number_input(
-                    "Neutrophils (%)",
-                    min_value=0.0,
-                    max_value=100.0,
-                    step=1.0,
-                    value=None,
-                    placeholder="e.g., 74 (Normal: 40–75%)",
-                    key="N",
-                    help="Neutrophil percentage in differential count.",
-                )
-                st.number_input(
-                    "Serum Creatinine (µmol/L)",
-                    min_value=5.0,
-                    max_value=1500.0,
-                    step=5.0,
-                    value=None,
-                    placeholder="e.g., 98 (Normal: 60–110)",
-                    key="S.creatinine",
-                    help="Renal function marker; elevated in leptospiral AKI.",
-                )
-                st.number_input(
-                    "ALT Liver Enzyme (U/L)",
-                    min_value=1.0,
-                    max_value=5000.0,
-                    step=5.0,
-                    value=None,
-                    placeholder="e.g., 48 (Normal: 10–40)",
-                    key="ALT",
-                    help="Alanine aminotransferase.",
-                )
-                st.number_input(
-                    "Systolic BP (mmHg)",
-                    min_value=50.0,
-                    max_value=260.0,
-                    step=5.0,
-                    value=None,
-                    placeholder="e.g., 115 (Normal: 90–120)",
-                    key="SBPadd",
-                    help="Admission systolic blood pressure.",
-                )
-            with r1b:
-                st.number_input(
-                    "Platelet Count (cells/µL)",
-                    min_value=1000.0,
-                    max_value=1000000.0,
-                    step=1000.0,
-                    value=None,
-                    placeholder="e.g., 140000 (Normal: 150k–450k)",
-                    key="Plateletcount",
-                    help="Platelet count; thrombocytopenia is common in leptospirosis.",
-                )
-                st.number_input(
-                    "Lymphocytes (%)",
-                    min_value=0.0,
-                    max_value=100.0,
-                    step=1.0,
-                    value=None,
-                    placeholder="e.g., 18 (Normal: 20–45%)",
-                    key="L",
-                    help="Lymphocyte percentage in differential count.",
-                )
-                st.number_input(
-                    "AST Liver Enzyme (U/L)",
-                    min_value=1.0,
-                    max_value=5000.0,
-                    step=5.0,
-                    value=None,
-                    placeholder="e.g., 53 (Normal: 10–40)",
-                    key="AST",
-                    help="Aspartate aminotransferase.",
-                )
-                st.number_input(
-                    "Pulse Rate (bpm)",
-                    min_value=30.0,
-                    max_value=220.0,
-                    step=2.0,
-                    value=None,
-                    placeholder="e.g., 84 (Normal: 60–100)",
-                    key="PRad",
-                    help="Admission pulse rate in beats per minute.",
-                )
+                r1a, r1b = st.columns(2)
+                with r1a:
+                    st.number_input("White Blood Cells (cells/µL)", min_value=500.0, max_value=100000.0, step=100.0, value=None, placeholder="e.g., 8500 (4k–11k)", key="WBCcount", help="Normal: 4,000–11,000 cells/µL")
+                    st.number_input("Neutrophils (%)", min_value=0.0, max_value=100.0, step=1.0, value=None, placeholder="e.g., 74 (40–75%)", key="N", help="Normal: 40–75%")
+                    st.number_input("Serum Creatinine (µmol/L)", min_value=5.0, max_value=1500.0, step=5.0, value=None, placeholder="e.g., 98 (60–110)", key="S.creatinine", help="Normal: 60–110 µmol/L")
+                    st.number_input("ALT Liver Enzyme (U/L)", min_value=1.0, max_value=5000.0, step=5.0, value=None, placeholder="e.g., 48 (10–40)", key="ALT", help="Normal: 10–40 U/L")
+                    st.number_input("Systolic BP (mmHg)", min_value=50.0, max_value=260.0, step=5.0, value=None, placeholder="e.g., 115 (90–120)", key="SBPadd", help="Normal: 90–120 mmHg")
+                with r1b:
+                    st.number_input("Platelet Count (cells/µL)", min_value=1000.0, max_value=1000000.0, step=1000.0, value=None, placeholder="e.g., 140000 (150k–450k)", key="Plateletcount", help="Normal: 150,000–450,000 cells/µL")
+                    st.number_input("Lymphocytes (%)", min_value=0.0, max_value=100.0, step=1.0, value=None, placeholder="e.g., 18 (20–45%)", key="L", help="Normal: 20–45%")
+                    st.number_input("AST Liver Enzyme (U/L)", min_value=1.0, max_value=5000.0, step=5.0, value=None, placeholder="e.g., 53 (10–40)", key="AST", help="Normal: 10–40 U/L")
+                    st.number_input("Pulse Rate (bpm)", min_value=30.0, max_value=220.0, step=2.0, value=None, placeholder="e.g., 84 (60–100)", key="PRad", help="Normal: 60–100 bpm")
 
         # Action Row
-        act1, act2, _ = st.columns([1.2, 1.0, 2.8])
+        act1, act2, _ = st.columns([1.25, 0.9, 3.0])
         with act1:
-            st.button(
-                "🔍 Assess Leptospirosis Risk",
-                type="primary",
-                on_click=submit_form,
-                width="stretch",
-            )
+            st.button("Assess Leptospirosis Risk", type="primary", on_click=submit_form, width="stretch")
         with act2:
-            st.button(
-                "🔄 Clear / Reset Form",
-                on_click=reset_form,
-                width="stretch",
-            )
+            st.button("Reset Form", type="secondary", on_click=reset_form, width="stretch")
 
-        # Post-Submit Results View (ONLY shown after explicit Submit or Preset load)
-        st.divider()
+        st.markdown("<div style='height:0.65rem;'></div>", unsafe_allow_html=True)
         if not st.session_state["submitted"]:
-            st.info(
-                "Enter available patient details above and click **Assess Leptospirosis Risk**, "
-                "or select a **Sample Sri Lankan Patient Case** in the sidebar to view live risk scoring and local explanations."
-            )
+            with st.container(border=True):
+                st.markdown(
+                    "**Awaiting Patient Intake** — Enter available Day-1 clinical details above and click **Assess Leptospirosis Risk**, "
+                    "or load one of the **Sample Sri Lankan Cases** from the sidebar."
+                )
         else:
             X_24, labs_provided = build_engineered_patient_df(fe)
             labs_missing = len(OPTIONAL_LAB_KEYS) - labs_provided
@@ -906,57 +1016,56 @@ def main() -> None:
             prob_sd = 0.5 * (p_high - p_low)
 
             if prob_pos >= active_threshold:
-                st.markdown(
-                    f"""
-                    <div class="verdict-high">
-                        <h3 style="margin:0 0 0.35rem 0;">⚠️ HIGH RISK — Prioritize Early Leptospirosis Workup & Empiric Management</h3>
-                        <p style="margin:0;">
-                            Estimated risk <strong>{prob_pos*100:.1f}%</strong> meets/exceeds active triage threshold (<strong>{active_threshold*100:.1f}%</strong>).
-                            Recommended action: initiate early antibiotic/supportive consideration per Sri Lankan clinical guidelines and send confirmatory PCR/MAT.<br>
-                            <small>Lab completeness: <strong>{labs_provided} of {len(OPTIONAL_LAB_KEYS)}</strong> optional lab/vital tests provided ({labs_missing} handled natively via EBM missing-value bins).</small>
-                        </p>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
+                v_class = "verdict-high"
+                v_eyebrow = f"HIGH RISK TRIAGE ALERT  &bull;  THRESHOLD {active_threshold*100:.1f}%"
+                v_eyebrow_col = TERRACOTTA
+                v_title = "Prioritize Early Leptospirosis Management &amp; Confirmatory PCR / MAT"
+                v_action = (
+                    f"Estimated Day-1 risk of <strong>{prob_pos*100:.1f}%</strong> meets or exceeds the active operating threshold "
+                    f"(<strong>{active_threshold*100:.1f}%</strong>). Consider early empiric antibiotic therapy per Sri Lankan clinical "
+                    f"guidelines alongside renal/hepatic monitoring and confirmatory PCR/MAT testing."
                 )
             elif prob_pos >= clin_thr:
-                st.markdown(
-                    f"""
-                    <div class="verdict-mod">
-                        <h3 style="margin:0 0 0.35rem 0;">🟡 MODERATE / BORDERLINE RISK — Close Clinical Observation</h3>
-                        <p style="margin:0;">
-                            Estimated risk <strong>{prob_pos*100:.1f}%</strong> is below Standard Mode (50.0%) but above Clinical Screening threshold ({clin_thr*100:.1f}%).
-                            Recommended action: monitor renal/hepatic panels and consider Clinical Screening Mode for high-sensitivity triage.<br>
-                            <small>Lab completeness: <strong>{labs_provided} of {len(OPTIONAL_LAB_KEYS)}</strong> optional lab/vital tests provided ({labs_missing} handled natively).</small>
-                        </p>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
+                v_class = "verdict-mod"
+                v_eyebrow = f"MODERATE / BORDERLINE RISK  &bull;  STANDARD THRESHOLD {active_threshold*100:.1f}%"
+                v_eyebrow_col = OCHRE_MOD
+                v_title = "Close Clinical Observation Recommended"
+                v_action = (
+                    f"Estimated risk of <strong>{prob_pos*100:.1f}%</strong> lies below Standard Confirmation (50.0%) but above "
+                    f"Clinical Screening ({clin_thr*100:.1f}%). Repeat FBC/creatinine within 24 hours or switch to Clinical Screening Mode."
                 )
             else:
-                st.markdown(
-                    f"""
-                    <div class="verdict-low">
-                        <h3 style="margin:0 0 0.35rem 0;">✅ LOW RISK — Routine Acute Febrile Monitoring</h3>
-                        <p style="margin:0;">
-                            Estimated risk <strong>{prob_pos*100:.1f}%</strong> is below active threshold (<strong>{active_threshold*100:.1f}%</strong>).
-                            Recommended action: continue standard febrile workup (e.g., dengue NS1/FBC) and reassess if warning signs develop.<br>
-                            <small>Lab completeness: <strong>{labs_provided} of {len(OPTIONAL_LAB_KEYS)}</strong> optional lab/vital tests provided ({labs_missing} handled natively).</small>
-                        </p>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
+                v_class = "verdict-low"
+                v_eyebrow = f"LOW RISK ASSESSMENT  &bull;  THRESHOLD {active_threshold*100:.1f}%"
+                v_eyebrow_col = PINE_SAGE
+                v_title = "Routine Acute Febrile Illness Monitoring"
+                v_action = (
+                    f"Estimated Day-1 risk of <strong>{prob_pos*100:.1f}%</strong> is below the active operating threshold "
+                    f"(<strong>{active_threshold*100:.1f}%</strong>). Continue standard febrile workup (e.g., dengue NS1/FBC) and "
+                    f"reassess promptly if warning signs emerge."
                 )
 
-            k1, k2, k3, k4 = st.columns(4)
-            k1.metric("Estimated Leptospirosis Risk", f"{prob_pos*100:.1f}%", delta=f"Threshold {active_threshold*100:.1f}%")
-            k2.metric("Model Uncertainty (±1 SD)", f"±{prob_sd*100:.1f}%", delta=f"1σ Band {p_low*100:.1f}%–{p_high*100:.1f}%")
-            nlr_val = X_24["NLR"].iloc[0]
-            k3.metric("Neutrophil-to-Lymphocyte Ratio (NLR)", "Not provided" if pd.isna(nlr_val) else f"{nlr_val:.2f}")
-            pw_val = X_24["Platelet_WBC_Ratio"].iloc[0]
-            k4.metric("Platelet-to-WBC Ratio", "Not provided" if pd.isna(pw_val) else f"{pw_val:.2f}")
+            st.markdown(
+                f"""
+                <div class="verdict-card {v_class}">
+                    <div class="verdict-eyebrow" style="color:{v_eyebrow_col};">{v_eyebrow}</div>
+                    <div class="verdict-title">{v_title}</div>
+                    <p class="verdict-body">{v_action}</p>
+                    <span class="mono-pill">{labs_provided} / {len(OPTIONAL_LAB_KEYS)} Optional Labs Entered &bull; {labs_missing} Natively Inferred by EBM</span>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
-            # 2-Column Local Explainability Panel
+            k1, k2, k3, k4 = st.columns(4)
+            k1.metric("Leptospirosis Probability", f"{prob_pos*100:.1f}%", delta=f"Cutoff {active_threshold*100:.1f}%")
+            k2.metric("Model Uncertainty (±1 SD)", f"±{prob_sd*100:.1f}%", delta=f"1σ {p_low*100:.1f}%–{p_high*100:.1f}%")
+            nlr_val = X_24["NLR"].iloc[0]
+            k3.metric("Neutrophil/Lymphocyte (NLR)", "Pending" if pd.isna(nlr_val) else f"{nlr_val:.2f}")
+            pw_val = X_24["Platelet_WBC_Ratio"].iloc[0]
+            k4.metric("Platelet/WBC Ratio", "Pending" if pd.isna(pw_val) else f"{pw_val:.2f}")
+
+            st.markdown("<div style='height:0.65rem;'></div>", unsafe_allow_html=True)
             local_exp = ebm.explain_local(X_24)
             loc_data = local_exp.data(0)
             df_loc = pd.DataFrame(
@@ -968,209 +1077,255 @@ def main() -> None:
             )
             df_loc["abs_score"] = df_loc["score"].abs()
 
-            ex_left, ex_right = st.columns([1.0, 1.35], gap="large")
+            ex_left, ex_right = st.columns([1.0, 1.38], gap="medium")
             with ex_left:
-                st.markdown("#### Plain-English Key Drivers")
-                pos_drivers = df_loc[df_loc["score"] > 0].sort_values("score", ascending=False).head(3)
-                neg_drivers = df_loc[df_loc["score"] < 0].sort_values("score", ascending=True).head(3)
+                with st.container(border=True):
+                    st.markdown('<div class="card-kicker">Plain-English Clinical Drivers</div>', unsafe_allow_html=True)
+                    pos_drivers = df_loc[df_loc["score"] > 0].sort_values("score", ascending=False).head(3)
+                    neg_drivers = df_loc[df_loc["score"] < 0].sort_values("score", ascending=True).head(3)
 
-                st.markdown("**Factors Increasing Leptospirosis Risk:**")
-                if pos_drivers.empty:
-                    st.write("- No strong risk-increasing factors identified.")
-                else:
-                    for _, drow in pos_drivers.iterrows():
-                        st.markdown(f"- {format_plain_driver(drow['term'], drow['score'], X_24)}")
+                    st.markdown("**Risk-Increasing Factors**")
+                    if pos_drivers.empty:
+                        st.caption("No strong risk-increasing factors identified.")
+                    else:
+                        html_pos = "".join(
+                            format_plain_driver(r["term"], r["score"], X_24, TERRACOTTA)
+                            for _, r in pos_drivers.iterrows()
+                        )
+                        st.markdown(html_pos, unsafe_allow_html=True)
 
-                st.markdown("**Factors Decreasing Leptospirosis Risk:**")
-                if neg_drivers.empty:
-                    st.write("- No strong risk-reducing factors identified.")
-                else:
-                    for _, drow in neg_drivers.iterrows():
-                        st.markdown(f"- {format_plain_driver(drow['term'], drow['score'], X_24)}")
+                    st.markdown("**Protective / Risk-Lowering Factors**")
+                    if neg_drivers.empty:
+                        st.caption("No strong protective factors identified.")
+                    else:
+                        html_neg = "".join(
+                            format_plain_driver(r["term"], r["score"], X_24, PINE_SAGE)
+                            for _, r in neg_drivers.iterrows()
+                        )
+                        st.markdown(html_neg, unsafe_allow_html=True)
 
-                with st.expander("Inspect Engineered 24-Feature Vector"):
-                    st.dataframe(X_24.T.rename(columns={0: "Value"}).astype(str), width="stretch")
+                    with st.expander("Inspect Engineered 24-Feature Vector"):
+                        st.dataframe(X_24.T.rename(columns={0: "Value"}).astype(str), width="stretch")
 
             with ex_right:
-                st.plotly_chart(render_local_explanation_chart(df_loc), width="stretch")
+                with st.container(border=True):
+                    st.plotly_chart(
+                        render_local_explanation_chart(df_loc),
+                        width="stretch",
+                        config={"displayModeBar": False},
+                    )
 
     # =========================================================================
-    # TAB 2: HOW XAI IMPROVED THE MODEL
+    # TAB 2: XAI & MODEL EVOLUTION
     # =========================================================================
     with tab2:
-        st.markdown("### 3 Key Discoveries from the XAI Audit")
-        d_col1, d_col2, d_col3 = st.columns(3)
-        with d_col1:
-            st.info(
-                "**1. Pruned 26+ Zero-Signal Noise Columns**\n\n"
-                "Auditing `EBM_v1_Raw100` revealed `26/100` main terms (`290/400` total) contributed `< 0.01` log-odds, diluting generalization."
+        st.markdown("### Three-Stage XAI Diagnostic Progression")
+        e1, e2, e3 = st.columns(3, gap="medium")
+        with e1:
+            st.markdown(
+                """
+                <div class="insight-card" style="border-top-color:#B5382A;">
+                    <h4>01 &middot; Pruned 26+ Noise Columns</h4>
+                    <p>Auditing raw 100-feature EBM v1 (AUC <strong>0.658</strong>) exposed 26/100 main terms and 290/400 total terms contributing &lt; 0.01 log-odds.</p>
+                </div>
+                """,
+                unsafe_allow_html=True,
             )
-        with d_col2:
-            st.warning(
-                "**2. Fixed Hospital `<Missing>` Confounding**\n\n"
-                "Sparse variables (`ESR` 76.5% missing, `WorkPlaceworkingpaddyfield` 76.1%) acted as hospital-protocol proxies rather than biology."
+        with e2:
+            st.markdown(
+                """
+                <div class="insight-card" style="border-top-color:#9A6700;">
+                    <h4>02 &middot; Removed Missingness Traps</h4>
+                    <p>Sparse labs (<em>ESR</em> 76.5% missing) acted as hospital-protocol proxies via &lt;Missing&gt; bins. Consolidating to 24 clean clinical features lifted AUC to <strong>0.705</strong>.</p>
+                </div>
+                """,
+                unsafe_allow_html=True,
             )
-        with d_col3:
-            st.success(
-                "**3. Engineered 24 Clinician-Ready Features**\n\n"
-                "Composite ratios (`NLR`, `Shock_Index`, `Platelet_WBC_Ratio`), OR-consolidated signs, and Optuna seasonal interactions boosted test ROC-AUC from **0.658 → 0.724**."
+        with e3:
+            st.markdown(
+                """
+                <div class="insight-card" style="border-top-color:#1B4332;">
+                    <h4>03 &middot; Optuna + Seasonal Interactions</h4>
+                    <p>35-trial 5-fold CV Optuna tuning discovered 5 monsoon interactions (e.g., <em>Exposure &times; Monsoon</em>), lifting held-out ROC-AUC to <strong>0.724</strong>.</p>
+                </div>
+                """,
+                unsafe_allow_html=True,
             )
 
-        st.divider()
-        st.markdown("### Interactive Global EBM Shape-Curve & Interaction Explorer")
-        global_exp = ebm.explain_global()
-        g_data = global_exp.data()
-        term_imp_df = pd.DataFrame(
-            {"Term": list(g_data["names"]), "Importance": [float(v) for v in g_data["scores"]]}
-        ).sort_values("Importance", ascending=False)
+        st.markdown("<div style='height:0.85rem;'></div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.markdown('<div class="card-kicker">Interactive Global EBM Shape-Curve &amp; 2D Interaction Explorer</div>', unsafe_allow_html=True)
+            global_exp = ebm.explain_global()
+            g_data = global_exp.data()
+            term_imp_df = pd.DataFrame(
+                {"Term": list(g_data["names"]), "Importance": [float(v) for v in g_data["scores"]]}
+            ).sort_values("Importance", ascending=False)
 
-        sel_term = st.selectbox(
-            "Select any of the 24 clinical features or 5 learned pairwise interactions:",
-            options=term_imp_df["Term"].tolist(),
-            index=0,
-        )
+            sel_term = st.selectbox(
+                "Select any of the 24 clinical features or 5 learned pairwise interactions:",
+                options=term_imp_df["Term"].tolist(),
+                index=0,
+            )
 
-        g_col1, g_col2 = st.columns([1.45, 1.0])
-        with g_col1:
-            st.plotly_chart(render_global_shape_figure(ebm, sel_term), width="stretch")
-        with g_col2:
-            top_imp = term_imp_df.head(15).iloc[::-1]
-            imp_fig = go.Figure(
-                go.Bar(
-                    x=top_imp["Importance"],
-                    y=top_imp["Term"],
-                    orientation="h",
-                    marker_color=["#F58518" if " & " in t else "#DC2626" for t in top_imp["Term"]],
+            g_col1, g_col2 = st.columns([1.45, 1.0], gap="medium")
+            with g_col1:
+                st.plotly_chart(
+                    render_global_shape_figure(ebm, sel_term),
+                    width="stretch",
+                    config={"displayModeBar": False},
                 )
-            )
-            imp_fig.update_layout(
-                title="Top 15 Global Terms (Main + Interactions)",
-                xaxis_title="Mean |Log-Odds|",
-                xaxis=dict(gridcolor="rgba(148, 163, 184, 0.22)"),
-                yaxis=dict(gridcolor="rgba(148, 163, 184, 0.16)"),
-                height=430,
-                paper_bgcolor="rgba(0,0,0,0)",
-                plot_bgcolor="rgba(0,0,0,0)",
-            )
-            st.plotly_chart(imp_fig, width="stretch")
+            with g_col2:
+                top_imp = term_imp_df.head(15).iloc[::-1]
+                imp_fig = go.Figure(
+                    go.Bar(
+                        x=top_imp["Importance"],
+                        y=top_imp["Term"],
+                        orientation="h",
+                        marker_color=[TERRACOTTA if " & " in t else PINE_PRIMARY for t in top_imp["Term"]],
+                    )
+                )
+                _editorial_plot_layout(
+                    imp_fig,
+                    title="Top 15 Global Terms (Pine = 1D, Terracotta = 2D)",
+                    x_title="Mean |Log-Odds|",
+                    y_title="",
+                    height=420,
+                )
+                st.plotly_chart(imp_fig, width="stretch", config={"displayModeBar": False})
 
-        st.divider()
-        st.markdown("### XAI Audit & Final Production Figures")
-        f1, f2 = st.columns(2)
+        st.markdown("<div style='height:0.65rem;'></div>", unsafe_allow_html=True)
+        f1, f2 = st.columns(2, gap="medium")
         with f1:
-            st.image(str(FIGURES_DIR / "xai_v1_fn_error_analysis.png"), caption="EBM v1 Error Analysis: True Positives vs. Missed Cases (FN)", width="stretch")
+            with st.container(border=True):
+                st.image(str(FIGURES_DIR / "xai_v1_fn_error_analysis.png"), caption="EBM v1 Local Error Analysis (True Positives vs. Missed Cases)", width="stretch")
         with f2:
-            st.image(str(FIGURES_DIR / "xai_v3_global_and_interactions.png"), caption="EBM v3 Final Production: All 24 Features & 5 Pairwise Interactions", width="stretch")
+            with st.container(border=True):
+                st.image(str(FIGURES_DIR / "xai_v3_global_and_interactions.png"), caption="EBM v3 Final Production Main Effects & 5 Pairwise Interactions", width="stretch")
 
     # =========================================================================
-    # TAB 3: MODEL BENCHMARKS & FAIRNESS
+    # TAB 3: BENCHMARKS & FAIRNESS
     # =========================================================================
     with tab3:
-        st.markdown("### Final Production Highlight (`EBM_v3_XAI_Optuna_Tuned` on Held-Out Test, n = 347)")
+        st.markdown("### Final Production Performance (Held-Out Test Set, n = 347)")
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("Held-Out ROC-AUC", "0.724", "+0.066 vs EBM v1")
         m2.metric("Held-Out PR-AUC", "0.587", "+0.036 vs EBM v1")
         m3.metric("Brier Calibration Score", "0.194", "-0.014 vs EBM v1")
         m4.metric("Clinical Recall @ 0.289", "79.7%", "Spec 48.0% | NPV 82.1%")
 
-        st.markdown("### 6-Model Progression Comparison")
-        display_cols = [
-            "model",
-            "cv_roc_auc_mean",
-            "cv_pr_auc_mean",
-            "test050_roc_auc",
-            "test050_pr_auc",
-            "test050_brier_score",
-            "testclin_threshold",
-            "testclin_sensitivity_recall",
-            "testclin_specificity",
-            "testclin_f1_score",
-            "testclin_f2_score",
-            "testclin_mcc",
-        ]
-        renamed = prog_df[display_cols].rename(
-            columns={
-                "model": "Model",
-                "cv_roc_auc_mean": "CV ROC-AUC",
-                "cv_pr_auc_mean": "CV PR-AUC",
-                "test050_roc_auc": "Test ROC-AUC",
-                "test050_pr_auc": "Test PR-AUC",
-                "test050_brier_score": "Test Brier",
-                "testclin_threshold": "F2 Thr",
-                "testclin_sensitivity_recall": "Sens (F2)",
-                "testclin_specificity": "Spec (F2)",
-                "testclin_f1_score": "F1 (F2)",
-                "testclin_f2_score": "F2 (F2)",
-                "testclin_mcc": "MCC (F2)",
-            }
-        )
-        st.dataframe(
-            renamed.style.format(
-                {c: "{:.3f}" for c in renamed.columns if c != "Model"}
-            ).highlight_max(
-                subset=["CV ROC-AUC", "CV PR-AUC", "Test ROC-AUC", "Test PR-AUC", "MCC (F2)"],
-                props="background-color: rgba(16, 185, 129, 0.25); font-weight: 700;",
-            ).highlight_min(
-                subset=["Test Brier"],
-                props="background-color: rgba(16, 185, 129, 0.25); font-weight: 700;",
-            ),
-            width="stretch",
-            hide_index=True,
-        )
+        st.markdown("<div style='height:0.65rem;'></div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.markdown('<div class="card-kicker">6-Model Progression Benchmark (5-Fold CV &amp; Held-Out Test)</div>', unsafe_allow_html=True)
+            display_cols = [
+                "model",
+                "cv_roc_auc_mean",
+                "cv_pr_auc_mean",
+                "test050_roc_auc",
+                "test050_pr_auc",
+                "test050_brier_score",
+                "testclin_threshold",
+                "testclin_sensitivity_recall",
+                "testclin_specificity",
+                "testclin_f1_score",
+                "testclin_f2_score",
+                "testclin_mcc",
+            ]
+            renamed = prog_df[display_cols].rename(
+                columns={
+                    "model": "Model",
+                    "cv_roc_auc_mean": "CV ROC-AUC",
+                    "cv_pr_auc_mean": "CV PR-AUC",
+                    "test050_roc_auc": "Test ROC-AUC",
+                    "test050_pr_auc": "Test PR-AUC",
+                    "test050_brier_score": "Test Brier",
+                    "testclin_threshold": "F2 Thr",
+                    "testclin_sensitivity_recall": "Sens (F2)",
+                    "testclin_specificity": "Spec (F2)",
+                    "testclin_f1_score": "F1 (F2)",
+                    "testclin_f2_score": "F2 (F2)",
+                    "testclin_mcc": "MCC (F2)",
+                }
+            )
+            st.dataframe(
+                renamed.style.format(
+                    {c: "{:.3f}" for c in renamed.columns if c != "Model"}
+                ).highlight_max(
+                    subset=["CV ROC-AUC", "CV PR-AUC", "Test ROC-AUC", "Test PR-AUC", "MCC (F2)"],
+                    props="background-color: #E6F2EC; color: #1B4332; font-weight: 700;",
+                ).highlight_min(
+                    subset=["Test Brier"],
+                    props="background-color: #E6F2EC; color: #1B4332; font-weight: 700;",
+                ),
+                width="stretch",
+                hide_index=True,
+            )
 
-        st.markdown("### Cross-Hospital Generalization & Fairness Audit (`Hospital` Excluded From Features)")
-        st.dataframe(
-            fair_df.style.format(
-                {
-                    "prevalence": "{:.3f}",
-                    "sensitivity": "{:.3f}",
-                    "specificity": "{:.3f}",
-                    "roc_auc": "{:.3f}",
-                    "brier_score": "{:.3f}",
-                },
-                na_rep="N/A (<2 classes)",
-            ),
-            width="stretch",
-            hide_index=True,
-        )
+        with st.container(border=True):
+            st.markdown('<div class="card-kicker">Cross-Hospital Generalization Audit (Hospital Held Out From Features)</div>', unsafe_allow_html=True)
+            st.dataframe(
+                fair_df.style.format(
+                    {
+                        "prevalence": "{:.3f}",
+                        "sensitivity": "{:.3f}",
+                        "specificity": "{:.3f}",
+                        "roc_auc": "{:.3f}",
+                        "brier_score": "{:.3f}",
+                    },
+                    na_rep="N/A (<2 classes)",
+                ),
+                width="stretch",
+                hide_index=True,
+            )
 
-        st.divider()
-        st.markdown("### Evaluation Plots & Confusion Matrices (300 DPI)")
-        g1a, g1b = st.columns(2)
+        g1a, g1b = st.columns(2, gap="medium")
         with g1a:
-            st.image(str(FIGURES_DIR / "eval_roc_pr_curves.png"), caption="ROC & Precision-Recall Curves", width="stretch")
+            with st.container(border=True):
+                st.image(str(FIGURES_DIR / "eval_roc_pr_curves.png"), caption="ROC & Precision-Recall Curves", width="stretch")
         with g1b:
-            st.image(str(FIGURES_DIR / "eval_calibration_and_probs.png"), caption="Calibration Curves & Risk Distribution", width="stretch")
+            with st.container(border=True):
+                st.image(str(FIGURES_DIR / "eval_calibration_and_probs.png"), caption="Calibration Curves & Predicted Risk Distribution", width="stretch")
 
-        g2a, g2b = st.columns(2)
+        g2a, g2b = st.columns(2, gap="medium")
         with g2a:
-            st.image(str(FIGURES_DIR / "eval_confusion_matrices.png"), caption="Confusion Matrices (Default 0.50 & Clinical F2)", width="stretch")
+            with st.container(border=True):
+                st.image(str(FIGURES_DIR / "eval_confusion_matrices.png"), caption="Confusion Matrices (Default 0.50 & Clinical F2)", width="stretch")
         with g2b:
-            st.image(str(FIGURES_DIR / "eval_subgroup_fairness.png"), caption="Hospital-by-Hospital Fairness Audit", width="stretch")
+            with st.container(border=True):
+                st.image(str(FIGURES_DIR / "eval_subgroup_fairness.png"), caption="Hospital-by-Hospital Fairness Audit", width="stretch")
 
     # =========================================================================
-    # TAB 4: DATASET, MLOPS & DISCLAIMER
+    # TAB 4: DATASET & MLOPS
     # =========================================================================
     with tab4:
-        st.markdown("### Dataset Summary & Academic Citation")
-        st.markdown(
-            "- **Cohort**: `1,734` acute febrile admissions (`591` Confirmed [`34.1%`], `1,143` Not detected [`65.9%`]) across 8 Sri Lankan hospitals (`2016–2019`).\n"
-            "- **Source**: Curated by **Rajarata University of Sri Lanka**, **University of Peradeniya**, and **Yale University** (*Elsevier Data in Brief*, 2022, DOI: `10.1016/j.dib.2022.108378`, Mendeley Data `zmxmp42g9p`).\n"
-            "- **Day-1 Leakage Firewall**: Strictly removed all `83` confirmatory qPCR/MAT columns, `504` Days 2–10 longitudinal columns, and administrative/outcome fields (`Serial`, `Indexno`, `Year`, `ICU`, `WBC_first_day`, `WBCCount1`). `Hospital` and `Ethnicity` are held out strictly for fairness auditing."
-        )
+        col_d1, col_d2 = st.columns(2, gap="medium")
+        with col_d1:
+            with st.container(border=True):
+                st.markdown('<div class="card-kicker">Sri Lankan Surveillance Cohort &amp; Leakage Firewall</div>', unsafe_allow_html=True)
+                st.markdown(
+                    "- **Cohort**: `1,734` acute febrile admissions (`591` Confirmed [`34.1%`], `1,143` Not detected [`65.9%`]) across 8 Sri Lankan hospitals (`2016–2019`).\n"
+                    "- **Source**: Rajarata University of Sri Lanka, University of Peradeniya, and Yale University (*Elsevier Data in Brief*, 2022, DOI: `10.1016/j.dib.2022.108378`, Mendeley Data `zmxmp42g9p`).\n"
+                    "- **Leakage Firewall**: Excluded all `83` confirmatory qPCR/MAT columns, `504` Days 2–10 longitudinal columns, and hospital/outcome identifiers (`Serial`, `Indexno`, `Year`, `ICU`, `WBC_first_day`, `WBCCount1`). `Hospital` and `Ethnicity` are retained strictly for fairness auditing."
+                )
+        with col_d2:
+            with st.container(border=True):
+                st.markdown('<div class="card-kicker">End-to-End MLOps Pipeline Architecture</div>', unsafe_allow_html=True)
+                st.markdown(
+                    "1. **Reproducible Pipeline (`DVC`)**: `dvc.yaml` orchestrates `preprocess` → `train_v1` → `xai_audit` → `train_v2`.\n"
+                    "2. **Experiment Tracking (`MLflow` + `DagsHub`)**: Tracks all 6 model runs, Optuna trials, and artifacts.\n"
+                    "3. **Automated CI (`pytest` + `GitHub Actions`)**: Validates 24-feature engineering, all-NaN & zero-division safety, EBM inference, zero leakage, and Streamlit UI flows.\n"
+                    "4. **Glass-Box Serving (`Streamlit`)**: Native pending-lab handling, ±1 SD uncertainty intervals, and local log-odds explanations."
+                )
 
-        st.markdown("### End-to-End MLOps Architecture")
+        st.markdown("<div style='height:0.5rem;'></div>", unsafe_allow_html=True)
         st.markdown(
-            "1. **Reproducible Pipeline (`DVC`)**: `dvc.yaml` orchestrates `preprocess` → `train_v1` → `xai_audit` → `train_v2`.\n"
-            "2. **Experiment Tracking (`MLflow` + `DagsHub`)**: Tracks all 6 models, 5-fold CV distributions, Optuna hyperparameter trials, and artifacts.\n"
-            "3. **Automated CI (`pytest` + `GitHub Actions`)**: Validates 24-feature transformations, zero-division & missing-lab safety, model inference, and zero leakage.\n"
-            "4. **Glass-Box Deployment (`Streamlit`)**: Native missing-test handling, ±1 SD uncertainty intervals, and local log-odds explanations."
-        )
-
-        st.warning(
-            "**Clinical & Ethical Disclaimer**: This tool is an academic machine learning research prototype for "
-            "**Day-1 triage support only**. It is **not** a certified medical device and must **not** replace licensed "
-            "clinical judgment or confirmatory laboratory testing (qPCR / paired MAT)."
+            """
+            <div class="disclaimer-box">
+                <strong>Clinical &amp; Ethical Disclaimer:</strong> This application is an academic machine learning research prototype
+                for <strong>Day-1 triage decision support only</strong>. It is not a certified medical device and must not replace
+                licensed clinician judgment or confirmatory laboratory testing (qPCR / paired MAT).
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
 
 
