@@ -12,6 +12,7 @@ An end-to-end **Explainable AI (XAI) & MLOps** clinical decision-support system 
 - **Hugging Face Processed Dataset**: [https://huggingface.co/datasets/LahiruPramuditha2003/sl-leptospirosis-triage-app](https://huggingface.co/datasets/LahiruPramuditha2003/sl-leptospirosis-triage-app)
 - **DagsHub MLflow Experiments**: [https://dagshub.com/LahiruPramuditha2003/sl-leptospirosis-triage-ml.mlflow](https://dagshub.com/LahiruPramuditha2003/sl-leptospirosis-triage-ml.mlflow)
 - **GitHub Repository**: [https://github.com/LahiruPramuditha2003/sl-leptospirosis-triage-ml](https://github.com/LahiruPramuditha2003/sl-leptospirosis-triage-ml)
+- **Original Dataset**: [https://data.mendeley.com/datasets/zmxmp42g9p](https://data.mendeley.com/datasets/zmxmp42g9p)
 
 ---
 
